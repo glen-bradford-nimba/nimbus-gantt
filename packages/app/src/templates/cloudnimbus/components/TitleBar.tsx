@@ -121,7 +121,7 @@ function FullscreenApiButton() {
   );
 }
 
-const HOURS_PER_MONTH = 170; // 80 Glen + 50 Mahi + 40 Antima
+const HOURS_PER_MONTH = 170; // 80 + 50 + 40 (default placeholder roster)
 
 function fmt1(n: number): string {
   return (Math.round(n * 10) / 10).toString();

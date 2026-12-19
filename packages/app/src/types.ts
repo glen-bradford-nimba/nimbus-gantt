@@ -609,7 +609,7 @@ export interface MountOptions {
    *  - `corner`  — which corner to anchor to. Default `'bottom-right'`.
    *  - `offsetX` — px inset from the left/right edge. Default 18.
    *  - `offsetY` — px inset from the top/bottom edge. Default 18. (Use this for
-   *                Glen's "100px higher" — e.g. bottom-right + offsetY:118.)
+   *                a "100px higher" ask — e.g. bottom-right + offsetY:118.)
    *  - `fixed`   — when true, `position:fixed` (anchored to the viewport, so it
    *                stays put and never needs scrolling-to) instead of `absolute`
    *                (anchored to the gantt container, which on a tall board sits

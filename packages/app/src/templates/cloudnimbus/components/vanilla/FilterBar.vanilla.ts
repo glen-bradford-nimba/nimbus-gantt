@@ -55,7 +55,7 @@ export function FilterBarVanilla(initial: SlotProps): VanillaSlotInstance {
   searchInput.addEventListener('blur',  () => { searchInputFocused = false; });
 
   // 0.204.0 — the LIVE fix for the one-char-only search on Salesforce
-  // (Cowork repro 6/11: typing "CF 2.0" on MF-Prod keeps only "C").
+  // (repro 6/11: typing "CF 2.0" on a production org kept only "C").
   // Root cause was the per-keystroke dispatch: every char fired SET_SEARCH →
   // full slot re-render → clear(inner) detaches the input mid-typing, and
   // under LWS the synchronous focus() restore after re-append is silently
