@@ -223,7 +223,7 @@ rendering everywhere still holds for the non-React channel.
 ```tsx
 import type { FilterOption } from '@nimbus-gantt/app';
 
-const me = 'glen@nimbasolutions.com';
+const me = 'me@example.com';
 
 const myFilters: FilterOption[] = [
   { id: 'mine',   label: 'Mine',   predicate: t => t.assignee === me },

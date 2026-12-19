@@ -27,7 +27,7 @@ const PROPOSAL_STAGES: Record<string, boolean> = {
 // human ticket number is `id` on the scratch/CN surface (id="T-0228") but the
 // `title`/`name` on Salesforce, where `id` is the SF record id. Checking all
 // three only ADDS matches — it can't regress either surface — so the Real /
-// Workstream filters stop returning 0 on prod. (MF-Prod, 2026-06-08.)
+// Workstream filters stop returning 0 on prod. (2026-06-08.)
 const hasTicketPrefix = (t: NormalizedTask, prefix: string): boolean =>
   [t.id, t.title, t.name].some((v) => !!v && String(v).indexOf(prefix) === 0);
 
@@ -116,12 +116,12 @@ export const CLOUD_NIMBUS_CATEGORIES: CategoryDisplay[] = [
   { category: 'done',      label: 'Done',            color: '#cbd5e1' },
 ];
 
-/* ── Default team pool (v8 Glen/Mahi/Antima) ────────────────────────────── */
+/* ── Default team pool (placeholder roster) ────────────────────────────── */
 export interface PoolMember { name: string; hoursPerMonth: number; role?: string; active?: boolean; }
 export const CLOUD_NIMBUS_POOL: PoolMember[] = [
-  { name: 'Glen',   role: 'Principal Engineer', hoursPerMonth: 80, active: true },
-  { name: 'Mahi',   role: 'SFDC Dev',           hoursPerMonth: 50, active: true },
-  { name: 'Antima', role: 'SFDC Dev (PT)',      hoursPerMonth: 40, active: true },
+  { name: 'Alex',   role: 'Principal Engineer', hoursPerMonth: 80, active: true },
+  { name: 'Sam',    role: 'SFDC Dev',           hoursPerMonth: 50, active: true },
+  { name: 'Jordan', role: 'SFDC Dev (PT)',      hoursPerMonth: 40, active: true },
 ];
 
 /** Safe fallback filter lookup by id. */

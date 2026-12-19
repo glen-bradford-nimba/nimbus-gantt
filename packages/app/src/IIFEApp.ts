@@ -943,7 +943,7 @@ export class IIFEApp {
       };
       // 0.185.28 — shared resolver for contextmenu + pointerdown(button===2).
       // Salesforce LEX/Locker suppresses the canvas `contextmenu` event
-      // before this listener can see it (probe failed in glen-walk
+      // before this listener can see it (probe failed in a live walkthrough
       // 2026-04-21 13:05 UTC). `pointerdown` with `button === 2` still
       // fires inside LEX, so we listen for both and short-circuit to the
       // same callback. preventDefault on contextmenu belt-and-suspenders
@@ -1292,7 +1292,7 @@ export class IIFEApp {
      *
      * After the engine mounts we attach a scroll listener to the
      * `.ng-scroll-wrapper` (inside ganttEl). Scroll bursts are debounced
-     * to 150 ms before firing onViewportChange — matches Glen's spec and
+     * to 150 ms before firing onViewportChange — matches the spec and
      * avoids thrashing host persistence on fast drags / pan gestures.
      *
      * Zoom changes are emitted from the dispatch reducer (see below)
@@ -1461,7 +1461,7 @@ export class IIFEApp {
      * The engine fires onTaskMove / onTaskResize synchronously on pointer-up
      * AFTER optimistically updating its internal state. We intercept those
      * callbacks, maintain a per-task pending-edit registry, and drive the
-     * async contract Glen specified:
+     * async contract specified:
      *   - Capture original dates at first-in-chain edit (reused on subsequent
      *     rapid edits so revert restores truly-persisted state, not a prior
      *     in-flight optimistic value).
@@ -3363,7 +3363,7 @@ export class IIFEApp {
     }
 
     // 0.204.1 — empty-state for zero-result VIEW filters / search. QA gap
-    // (Cowork, MF-Prod): a filter like "Real T-NNNN tickets" returning 0
+    // (a production org): a filter like "Real T-NNNN tickets" returning 0
     // items left the board silently BLANK — reads as broken, not filtered.
     // When the portfolio has items but the current cut excludes all of
     // them, overlay a message naming the cut + a one-click reset. Shared by
@@ -3522,7 +3522,7 @@ export class IIFEApp {
         {
           // Host pacing config (DH passes per-client via config.pacing):
           // rate, defaults (initial bucket/range/measure/mode/series), and
-          // controls (which pills show — e.g. MF sets controls.dollars=false).
+          // controls (which pills show — e.g. a host sets controls.dollars=false).
           const pc = (options.config as { rate?: number; pacing?: Record<string, unknown> } | undefined) ?? {};
           const pacingCfg = (pc.pacing ?? {}) as { defaults?: unknown; controls?: unknown; data?: unknown };
           // 0.197.0 — authoritative data: live (setPacingData) wins, else the
@@ -3979,7 +3979,7 @@ export class IIFEApp {
 
         // 0.205.0 — continue-on-error: attempt EVERY entry, never throw.
         // Failures stay staged with lastError set (the audit list paints
-        // ✗ + message per row); successes clear. Glen's "track the
+        // ✗ + message per row); successes clear. the owner's "track the
         // success/failure on each one" — per-record fidelity tightens
         // further once DH's bulk allOrNone=false save lands (GAP C).
         if (opts?.continueOnError) {
@@ -4011,7 +4011,7 @@ export class IIFEApp {
             await commitOne(p);
             settleSuccess(p);
           } catch (err) {
-            // Partial-rollback per Glen's locked decision: failed + remaining
+            // Partial-rollback per the locked decision: failed + remaining
             // stay in the buffer; already-committed cleared above. Modal stays
             // open with "committed N of M, failed on X — retry or discard?"
             // 0.205.0 (C1) — re-arm the user's skip set: without this, a

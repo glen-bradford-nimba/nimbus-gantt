@@ -670,10 +670,10 @@
          * by .ng-expand-icon varied — Full_Bleed got `-apple-system,
          * BlinkMacSystemFont, ...` (heavier U+25B6 render), while
          * Standalone + Embedded got `sans-serif` (Lightning reset, cleaner
-         * render). Glen flagged Full_Bleed arrows as visually ugly vs the
+         * render). The owner flagged Full_Bleed arrows as visually ugly vs the
          * other two routes. Lock the font-family to a symbol-capable stack
          * so all hosts render identically. Bumped font-size 9 → 10 and
-         * width 14 → 16 per Glen's spec (matches the heavier symbol glyph
+         * width 14 → 16 per the spec (matches the heavier symbol glyph
          * rendered by font stacks that hit the right symbol fallback).
          * Longer-term nicer: replace the ▶/▼ text chars with inline SVG
          * for pixel parity; that's a follow-up. */

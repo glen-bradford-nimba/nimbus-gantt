@@ -27,7 +27,7 @@
     <div id="banner">
       <span><b>Pacing / Forecast demo</b> — click the <span class="pill">Pacing</span> pill in the toolbar above the timeline.</span>
       <button onclick="window.setPreset('dh')">DH preset (with $)</button>
-      <button onclick="window.setPreset('mf')">MF preset (no $)</button>
+      <button onclick="window.setPreset('mf')">Hours-only preset (no $)</button>
       <span style="color:#475569">|</span>
       <button onclick="window.toggleMode()" id="modeBtn">Mode: wired</button>
       <span style="color:#475569">|</span>
@@ -104,7 +104,7 @@
     const PRESETS = {
       dh: { label: 'DH preset (full + $)',
         config: { rate: 150, pacing: { defaults: { range: 'all', bucket: 'week', mode: 'cumulative', series: { target: true } } } } },
-      mf: { label: 'MF preset (hours only, no $)',
+      mf: { label: 'Hours-only preset (no $)',
         config: { pacing: { controls: { dollars: false }, defaults: { range: 'all', bucket: 'week' } } } },
     };
 

@@ -36,7 +36,7 @@ const reviewBtn = await page.$('[data-testid="dirty-pill-review"]');
 check('pill has a "Review & commit" button', !!reviewBtn);
 
 // 1b. Default position must be UNCHANGED from the original (absolute,
-//     bottom-right, 18px) — Glen: "stay where and how it is" by default.
+//     bottom-right, 18px) — the owner asked that it stay where and how it is by default.
 const defPos = await page.evaluate(() => {
   const el = document.querySelector('#nga-dirty-pill');
   const s = el && getComputedStyle(el);
@@ -46,7 +46,7 @@ check('default pill position unchanged (absolute, bottom-right, 18px)',
   !!defPos && defPos.position === 'absolute' && defPos.right === '18px' && defPos.bottom === '18px');
 
 // 1c. setPendingPillPosition override must take effect live (top-right, fixed,
-//     offsets) — the configurable optionality Glen asked for.
+//     offsets) — the configurable optionality that was asked for.
 const ovPos = await page.evaluate(() => {
   window.__handle.setPendingPillPosition({ corner: 'top-right', offsetX: 100, offsetY: 120, fixed: true });
   const el = document.querySelector('#nga-dirty-pill');

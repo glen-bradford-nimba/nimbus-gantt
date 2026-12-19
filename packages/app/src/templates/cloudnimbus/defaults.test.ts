@@ -16,7 +16,7 @@ describe('VIEW filter ticket-prefix predicates (field coupling)', () => {
     expect(workstreams(task({ id: 'WS-12', title: 'RR rollup' }))).toBe(true);
   });
 
-  it('matches the MF-Prod surface where id is a SF record id and the number is the title', () => {
+  it('matches a production surface where id is a SF record id and the number is the title', () => {
     // The bug: a 0.201.0-era predicate matched only `t.id` → 0 items on prod.
     expect(real(task({ id: 'a0X1t000000abcdEAA', title: 'T-0228 · CF 2.0 form' }))).toBe(true);
     expect(workstreams(task({ id: 'a0X1t000000abcdEAA', name: 'WS-12 rollup', title: 'Rollup' }))).toBe(true);

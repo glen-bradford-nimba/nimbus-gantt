@@ -6,7 +6,7 @@
  * Interactive: range/bucket/measure/mode cuts, series toggles, and click-a-bar
  * to decompose a period into its constituent work items (rich breakout).
  *
- * ── Layering (decided 2026-06-05 across NG/DH/MF) ───────────────────────────
+ * ── Layering (decided 2026-06-05 across NG/DH and a host app) ───────────────────────────
  * DH is the forecast BRAIN; NG is the forecast SCREEN. The accurate engine —
  * dated actuals, $ at rate, client scoping, approval-governance, grading —
  * lives in DH. DH computes and passes NG a render-ready `PacingData`; NG draws
@@ -369,7 +369,7 @@ export interface PacingDefaults {
 /** Which controls are shown / allowed — host (DH) tailors the pill set per
  *  client. Omitted → sensible defaults (everything that has data shows). */
 export interface PacingControls {
-  /** Show the $ measure pill. Default: true when a rate is present. MF → false. */
+  /** Show the $ measure pill. Default: true when a rate is present. Hours-only hosts → false. */
   dollars?: boolean;
   /** Show the Measure group at all (Hours/$). Default: true. */
   measure?: boolean;
@@ -389,7 +389,7 @@ export interface PacingControls {
   /** 0.204.2 — which KPI summary cards render (DH de-clutter item 5.3). Omit →
    *  all (legacy). An array shows only the listed cards, in the default order;
    *  `false` hides the card row entirely. The host trims restatement — e.g.
-   *  MF's curated view passes ['pacing','remaining']. */
+   *  A curated host view passes ['pacing','remaining']. */
   cards?: Array<'logged' | 'estimated' | 'remaining' | 'projected' | 'pacing' | 'active' | 'unscheduled'> | false;
 }
 
@@ -413,7 +413,7 @@ export interface PacingViewOptions {
   capacity?: { hoursPerMonth?: number };
   /** Initial control state on load (DH seeds per client). */
   defaults?: PacingDefaults;
-  /** Which controls/pills are shown (DH tailors per client; MF hides $). */
+  /** Which controls/pills are shown (DH tailors per client; some hosts hide $). */
   controls?: PacingControls;
   onBucketChange?: (bucket: PacingBucketSize) => void;
   /** 0.199.5 — fired when the user changes ANY pacing parameter (bucket / range
@@ -783,7 +783,7 @@ export function renderPacingView(host: HTMLElement, tasks: NormalizedTask[], opt
   injectStyles();
   const dflt = options.defaults ?? {};
   const ctrl = options.controls ?? {};
-  const allowDollars = ctrl.dollars !== false; // MF passes controls.dollars=false
+  const allowDollars = ctrl.dollars !== false; // hours-only hosts pass controls.dollars=false
   // 0.198 — precedence: the user's saved prefs (last session) win over host
   // defaults, which win over the built-in default. So the view reopens exactly
   // where the user left it; a host can still seed the first-ever load via defaults.
@@ -970,7 +970,7 @@ export function renderPacingView(host: HTMLElement, tasks: NormalizedTask[], opt
     const row2 = el('div', 'ngp-row');
     let row2n = 0;
     // Measure: show the group unless disabled; $ pill only when a rate exists AND
-    // dollars are allowed (MF passes controls.dollars=false to hide $).
+    // dollars are allowed (hours-only hosts pass controls.dollars=false to hide $).
     if (ctrl.measure !== false) {
       const measures = [pill('Hours', measure === 'hours', () => { measure = 'hours'; render(); })];
       if (r && allowDollars) measures.push(pill('$', measure === 'dollars', () => { measure = 'dollars'; render(); }));
