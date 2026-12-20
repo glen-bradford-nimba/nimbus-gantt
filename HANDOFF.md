@@ -1,7 +1,7 @@
 # nimbus-gantt — HANDOFF
 
 **📣 Latest cut: 0.210.0 configurable "Review & commit" pill position (2026-06-27). APP-only. ✅ HEADLESS-VERIFIED.**
-Glen's ask: the pill is important to click but on a tall board it sat below the fold (you had to scroll to the bottom to
+The maintainer's ask: the pill is important to click but on a tall board it sat below the fold (you had to scroll to the bottom to
 reach it). Keep the default exactly as-is, but add knobs. New mount option **`pendingPill?: { corner, offsetX, offsetY,
 fixed }`** — all optional; omitting it reproduces the original placement byte-for-byte (absolute, bottom-right, 18px).
 - `corner`: `'bottom-right'|'bottom-left'|'top-right'|'top-left'` (default bottom-right).
@@ -13,11 +13,11 @@ Also live-tweakable without redeploy: **`handle.setPendingPillPosition({ corner,
 returns resolved pos) — dial in placement from the console, then bake the winner into the mount option.
 Re-copy app md5 **`32e97b372969cfc2caf19d9b08ad709c`** (supersedes `4818166a`; cumulative). Core unchanged.
 **198/198** + **8/8 harness** (incl. "default unchanged" + "override applies live").
-Suggested for the embedded MF surface: `pendingPill: { fixed: true }` (or `{ fixed:true, corner:'top-right' }` if it
+Suggested for the embedded client surface: `pendingPill: { fixed: true }` (or `{ fixed:true, corner:'top-right' }` if it
 fights the bottom popover) — fixes the "had to scroll to reach it" first-pass complaint.
 
 **0.209.0 pill-commit works on embedded + buffer clears on commit (2026-06-27). APP-only. ✅ HEADLESS-VERIFIED.**
-Fixes DH's live MF-Prod finding: drag → "Review & commit" pill appears, but **clicking it did nothing** on the embedded
+Fixes DH's live client-production finding: drag → "Review & commit" pill appears, but **clicking it did nothing** on the embedded
 Delivery_Timeline tab, so commits were unreachable. Three root causes, all now reproduced + fixed in a real headless
 browser (not by reasoning — see `packages/app/dev/`):
 - **(1) Pill click was dead on embedded.** It called `toggleChrome(true)` to reveal the audit panel, but
@@ -32,7 +32,7 @@ browser (not by reasoning — see `packages/app/dev/`):
   back to a buffer-BYPASSING `setData` when absent (DH WARN, line 550) — so auto-schedule applies escaped the audit
   gate. Fix: `handle.dispatch(action)` now exposed; PATCHes route through the same staging path as drags.
 
-**New verification harness** (Glen's cycle-time ask): `packages/app/dev/embedded-harness.html` mounts the built bundle
+**New verification harness** (the maintainer's cycle-time ask): `packages/app/dev/embedded-harness.html` mounts the built bundle
 in `mode:'embedded'`+`batchMode:true` with NO Salesforce — open in a browser to exercise the audit-pass commit path in
 seconds. `node packages/app/dev/verify-embedded.mjs` drives it headlessly (Playwright) → **6/6 PASS**. This path is plain
 state logic, NOT LWS-specific; it would have caught all of 0.207.x's bugs pre-merge.
@@ -55,7 +55,7 @@ core. App bundle unchanged; no app re-copy needed. CN consumes via the vendored
 `src/lib/nimbus-gantt/` source (mirrored), not the IIFE.
 
 **📣 0.207.1 staged-changes visibility + Submit-commit wire fix (2026-06-26). APP-only.**
-Two findings behind Glen's "I drag and nothing tells me / it doesn't stick" report.
+Two findings behind the maintainer's "I drag and nothing tells me / it doesn't stick" report.
 
 **(A) The real "doesn't stick" bug — vanilla Submit was discarding (0.207.1).**
 `IIFEApp.mount` never piped `options.onAuditSubmit` onto `tplConfig` (only
@@ -102,7 +102,7 @@ Re-copy **BOTH**: core md5 **`81f6c48520e429b3ddf99bf835c91bad`** (version →
 0.206.0; supersedes `844f418e`) + app md5
 **`0de02235f74450051051e6304541f17e`** (supersedes `bf0653c2`; cumulative —
 carries 0.204.1/.2 + 0.205.0). PR #55, **194/194**. ⚠ B4 note from 0.205.0
-still stands: **pass MF's real `options.team`** or the Pace dial quotes
+still stands: **pass the client's real `options.team`** or the Pace dial quotes
 CLOUD_NIMBUS_POOL (170h/mo, named CN staff) to the client.
 
 **0.205.0 per-record commit outcomes + heavy-agent fix batch (2026-06-12). ⚠ TWO-BUNDLE cut.**
@@ -124,8 +124,8 @@ the FilterBar blur-flush no longer swallows the first click after typing
 (version → 0.205.0; supersedes `138e2698`) + app md5
 **`bf0653c21ae735ab307b803631f6f52a`** (supersedes `56be6104`; cumulative).
 PR #54, **192/192**. **⚠ DH deploy note (B4): the Pace dial's pool falls back
-to CLOUD_NIMBUS_POOL (170h/mo, named CN staff) — pass MF's real `options.team`
-on the MF org or the modal quotes the wrong team to the client.**
+to CLOUD_NIMBUS_POOL (170h/mo, named CN staff) — pass the client's real `options.team`
+on the client org or the modal quotes the wrong team to the client.**
 
 **0.204.2 pacing de-clutter substrate (2026-06-11). APP-only.**
 The renderer half of the "pacing view is overwhelming" diagnosis (DH shipped its
@@ -163,7 +163,7 @@ same leveled dates. **Stale-core guard:** capacity rides only when
 bundle" and falls back to dependency-only reflow. **(4.2)** list-view row titles now
 fire `onItemClick` — bars + pacing drill-down already did; one id-only open contract
 on every surface. **DH's last mile: wire `onItemClick` → NavigationMixin** (flagged
-since 0.202.0). **(4.3a)** the one-char-only search on SF (Cowork repro: "CF 2.0"
+since 0.202.0). **(4.3a)** the one-char-only search on SF (Cowork repro: "AB 2.0"
 kept "C") is fixed: 180ms debounced SET_SEARCH + focus-guarded value sync + deferred
 focus restore (LWS swallows the synchronous one). **(4.3b)** Month/All axis sprawl
 fixed: unbounded window edges fit to data extent (trim zero-signal edge buckets,
@@ -171,11 +171,11 @@ keep today + a pad) + 24px min slot width with horizontal scroll. Re-copy **BOTH
 core md5 **`138e2698226144eff782ec7da1a0792f`** (supersedes `aec731a9`; version
 string now reports 0.204.0) + app md5 **`5cf53ce1f32809b4ca24bff94a9c9380`**
 (supersedes `b0dcebf4`; cumulative). PR #51, **181/181**. Cowork verifies live:
-retype "CF 2.0", check Month/All bounds, click a row/bar, flip the Pace dial in
+retype "AB 2.0", check Month/All bounds, click a row/bar, flip the Pace dial in
 Auto-Schedule and watch the proposed dates compress/extend.
 
 **0.203.0 gather-mode auto-schedule staging + subset commit (2026-06-10). APP-only.**
-First two pieces of the **session-wide DML staging cart** (Glen's 6/10 vision: stage
+First two pieces of the **session-wide DML staging cart** (the maintainer's 6/10 vision: stage
 every change across Gantt/list/pacing, keep working the records, then choose which
 to commit). **(1)** In gather mode (`batchMode`/`setMode('gather')`), Auto-Schedule
 **Apply now stages its proposed dates into the SAME pending buffer drag edits use**
@@ -215,12 +215,12 @@ wire `onItemClick` so drill-down rows open records (NG already emits it).
 
 **0.201.1 VIEW filter field-coupling fix (2026-06-08). APP-only.**
 The **Real T-NNNN tickets** and **Workstream rollups** VIEW filters returned **0
-items on Salesforce** (MF-Prod) despite a board full of `T-0228`-style items: the
+items on Salesforce** (a client production org) despite a board full of ticket-keyed items: the
 predicate matched the `T-`/`WS-` prefix against `t.id` only, but on SF the `id` is
 a record id and the ticket number lives in the `title` (it's the `id` only on the
 scratch/CN surface). `hasTicketPrefix()` now checks `id`/`title`/`name` — only
 ADDS matches, so neither surface regresses. A CN/DH surface-asymmetry, not a
-data-linkage gap (surfaced in Cowork's MF-Prod pill sweep). Re-copy **app only**:
+data-linkage gap (surfaced in Cowork's client-production pill sweep). Re-copy **app only**:
 app md5 **`e2414fae4fc319849046321606c2c318`** (supersedes `a6f21b9f`; cumulative
 — carries .5/.6/.7/.200.0/.1/.2/.3/.201.0). Core unchanged `aec731a9…`. PR #48,
 167/167. **DH/CN: re-vendor the app bundle to pick this up.**
@@ -370,7 +370,7 @@ tsc clean, app 6 pre-existing (zero new).
 
 **0.199.0 Saved Views (2026-06-06).** **APP-only** (core unchanged
 **6fdb3a54636c6d4b25f8ceef98414b75**). The app-wide saved-views layer on the
-0.198.0 pacing-prefs foundation — Glen's bigger ask, the optimal superset.
+0.198.0 pacing-prefs foundation — the maintainer's bigger ask, the optimal superset.
 - A **view** = named layout snapshot: view-mode + filter/search/zoom/grouping/
   hide-completed + the Pacing view's full prefs blob.
 - **Views dropdown** (next to the view pills): save current layout, apply a saved
@@ -404,7 +404,7 @@ NG-queue items, the fast/low-risk lane:
   0.183" tabs stop rendering; union + stub + catch-all kept for an easy port.
 Re-copy **APP** bundle only: app md5 **`d5eaf0780a84285ac211708a0085d409`**.
 Merged PR #34. tsc-clean (6 pre-existing), 155/155. **Still open (NG queue):**
-saved named multi-views + default-which-view-opens (Glen's bigger ask; 0.198.0
+saved named multi-views + default-which-view-opens (the maintainer's bigger ask; 0.198.0
 shipped the pacing-prefs foundation).
 
 **0.198.0 pacing range controls + core version bump (2026-06-06).**
@@ -427,7 +427,7 @@ app md5 **b88b39b57294ca93ee7cd2c38e0d7c37**. Merged 0.198.0 (PR #33). tsc-clean
 audit dupe-detection, LWS blank-canvas guard (repro-gated), saved named-views.
 
 **0.197.0 pacingData pass-through (2026-06-06).** Closes the live
-gap Cowork found on MF prod 0.264: the Pacing view was running NG's task-derived
+gap Cowork found on a client production org (0.264): the Pacing view was running NG's task-derived
 **fallback preview** ("Forecast preview — remaining spread"), not DH's
 authoritative numbers, because there was no way to feed `PacingData` in. Now:
 - **`mountConfig.config.pacing.data`** seeds the Pacing view's authoritative data.
@@ -450,7 +450,7 @@ the adapter or directly), pass as `config.pacing.data` and/or call
 `setPacingData` on recompute, re-copy the APP bundle. Resource-leveling still later.
 
 **0.196.2 Gather vs Wired mode (2026-06-05).** The timeline now
-has two host-toggleable modes (Glen's ask): **wired** = edits run the DML as
+has two host-toggleable modes (the maintainer's ask): **wired** = edits run the DML as
 made; **gather** (hypothetical) = every edit buffers into the review/audit list
 as a **potential DML**, committed later through review-and-edit. Two parts:
 - **(A) field-generic buffer** — the pending-changes buffer/translator/revert
@@ -482,7 +482,7 @@ host the batch — it does **not** write anything itself:
   the 0.190 audit-pass extension). Nothing hits the org until you commit there.
 - else `onPatch` per change → same path drag edits use (host pending/audit list).
 - else (standalone/CN/demo, no host handler) → in-engine `autoSchedule:run`.
-This is the answer to Glen's "I want to review auto-schedule before DML."
+This is the answer to the maintainer's "I want to review auto-schedule before DML."
 Resource-leveling (team capacity → schedule math) still the later step.
 
 **TWO-bundle cut** (core preview event + app review modal):
@@ -539,7 +539,7 @@ the rest). Summary cards incl. an **Unscheduled** (estimate-but-no-dates)
 signal.
 
 **Per-client config** (`mountConfig.config.pacing = { defaults, controls }`,
-+ `config.rate`): `controls.dollars=false` hides the $ measure (MF);
++ `config.rate`): `controls.dollars=false` hides the $ measure (for a client that should not see dollars);
 `controls.{mode,series,ranges,buckets}` restrict/hide groups; `defaults`
 seed the initial bucket/range/measure/mode/series on load. See
 `docs/dispatch-pacing-view-0195.md`.
@@ -549,7 +549,7 @@ like TooltipManager/ContextMenuPlugin) — it does NOT depend on the host's
 pre-compiled `styles.css`, so it renders identically on CN-web, DH-Salesforce,
 and the demo.
 
-**Architecture (decided across NG/DH/MF): DH is the forecast brain, NG is the
+**Architecture (decided across NG/DH/the client team): DH is the forecast brain, NG is the
 screen** — DH passes a render-ready `PacingData` (dated actuals + $ + scope +
 grading); NG draws it. Standalone, NG falls back to a forecast-only preview.
 **APP-bundle** re-copy: `nimbus-gantt-app.iife.js` → `nimbusganttapp.resource`,
@@ -562,7 +562,7 @@ clean `packages/app` build of master — DH/CN cut from master.** The
 wired yet** (renderer + fallback + config + callbacks ship first; add the
 data pass-through once DH confirms the contract). Demo:
 `packages/demo/src/pacing.html` (`npx vite --config packages/demo/vite.config.ts`
-→ `/pacing.html`; DH/MF preset toggle in the banner).
+→ `/pacing.html`; DH/client preset toggle in the banner).
 
 **0.194.2 app pipeline feeds core hours-contract keys
 (2026-06-05).** The **app** adapter (`packages/app/src/pipeline.ts`) emitted
@@ -611,7 +611,7 @@ to the "Create work item" menu on short bars/milestones. Both apply on a
 bundle re-copy — `ContextMenuPlugin` (auto-installed) drives the hit-test;
 DH/CN map estimate/logged onto the task to light up the sizing block. See
 **`docs/dispatch-consumers-0193-tooltip-hittest.md`**. Unblocks the
-MF-prod "sizing on mouseover" timeline ask.
+Client-production "sizing on mouseover" timeline ask.
 
 > **Bundle to re-copy: CORE ONLY** (`nimbus-gantt.iife.js` →
 > `nimbusgantt.resource`), md5 **`a0e38a04ac163839dd7cb2416e75e59c`**. The
@@ -724,7 +724,7 @@ deploy step.
 
 ### `nimbusgantt.resource` source
 
-- Path: `C:\Projects\nimbus-gantt\packages\core\dist\nimbus-gantt.iife.js`
+- Path: `packages/core/dist/nimbus-gantt.iife.js`
 - Size: **311,537 bytes** (~304 KB)
 - md5: `24273d44818413a2b55ac91803de5f82`
 - sha256: `4cc091da9a211e9e4491dcf8d8057d6f7257644700a8626d1f5f941e02e64388`
@@ -785,7 +785,7 @@ Prior entry (0.183 cut `41ec401`) added:
 
 ### `nimbusganttapp.resource` source
 
-- Path: `C:\Projects\nimbus-gantt\packages\app\dist\nimbus-gantt-app.iife.js`
+- Path: `packages/app/dist/nimbus-gantt-app.iife.js`
 - Size: **278,874 bytes** (~272 KB)
 - md5: `6abd154031a292dba077304baa74c3d9`
 - sha256: `c2cf0660febde28282b1ade6d621d7226352b967df8d4213a24be61c5711487f`
@@ -816,7 +816,7 @@ Prior entry (0.183 cut `41ec401`) added:
   `docs/dispatch-context-menu-integration.md` for full integration guide
   + recommended wirings for DH and CN.
 - Prior `b5f3176` (0.186.0) auto-installs TemporalAsymmetryPlugin so
-  glen-walk + /v12 light up with past/future visual asymmetry without
+  the live walkthrough org + /v12 light up with past/future visual asymmetry without
   any host-side change.
 - Prior `4aa73d9` (0.185.37) adds `handle.pushRemoteEvent` +
   `handle.getLastAppliedTs` on both runtime handle paths.
@@ -854,7 +854,7 @@ showing variance without writing any plugin-installation code.
 10 tests exercising the plugin factory, `buildDependencyGraph` topology
 + cycle detection, and `computeSchedule` for empty / single-task / FS
 cascade with lag / MSO constraint override / circular violation
-reporting. Brings the just-exposed 739 LOC plugin into the same Mahipal-
+reporting. Brings the just-exposed 739 LOC plugin into the same peer-
 review-grade test posture as `CriticalPath.test.ts`.
 
 ## Available plugins (opt-in unless noted as auto-installed)
@@ -904,11 +904,11 @@ Most "opt-in" plugins are documented in their own source files at
 `packages/core/src/plugins/*.ts`. Test coverage exists for `CriticalPath`,
 `ContextMenu`, `History`, `RowDecorators`, `RemoteEvents`, and
 (new in 0.191.0) `AutoSchedule`. The other 28 are exported but un-
-tested in this repo — production-burning surfaces should be Mahipal-
+tested in this repo — production-burning surfaces should be peer-
 reviewed before relying on them at scale.
 
 **0.190.0 — audit-pass extension** *(source `05a8aff`; app bundle only)*.
-DH CC requested via dispatch from C:\Projects\Delivery-Hub. Three
+DH CC requested via dispatch from the Delivery-Hub repo. Three
 additive surfaces extending the existing 0.185 batchMode +
 `getPendingEdits()` / `commitEdits()` / `discardEdits()` flow so DH can
 build a "review changes before DML" audit list with FROM → TO display
@@ -950,7 +950,7 @@ Hosts on per-patch mounts (legacy CN v10) can wire their own reject
 flow; when the field is left unset, the modal renders without the ✗
 column (legacy bulk-only behavior preserved).
 
-**Wiring sketch for DH (PR #1 — already in flight on C:\Projects\Delivery-Hub):**
+**Wiring sketch for DH (PR #1 — already in flight in the Delivery-Hub repo):**
 
 ```js
 // 1. Mount with batchMode true (drag stages instead of DMLing).
@@ -982,7 +982,7 @@ document.querySelector('[data-testid="audit-reset-btn"]')
 **0.186.0 + 0.187.0 — temporal canvas** (source `b5f3176`). DH CC and
 CN CC, both bundles re-copy. Implements
 `docs/dispatch-ng-temporal-canvas.md` across three composable plugins on
-top of one substrate. Per Glen's design constraint: additive, opt-in,
+top of one substrate. Per the maintainer's design constraint: additive, opt-in,
 zero-cost when off.
 
 **0.186.0 — TemporalAsymmetryPlugin (auto-installed in IIFE)**
@@ -1038,7 +1038,7 @@ gantt.use(HistoryPlugin({
   },
   onAnnotation: (a) => { ... },
   onSnapshotRequest: async (date) => { ... },  // far-back queries
-  defaultActor: 'glen@nimba',
+  defaultActor: 'me@example.com',
   defaultSource: 'local',
 }));
 ```
@@ -1345,7 +1345,7 @@ re-copy `nimbusgantt.resource` (the *core* bundle, NOT the app
 bundle — `nimbusganttapp.resource` is unchanged at this release)
 when you're ready to render visual cues on a subset of rows.
 
-**Motivation:** consumers (DH, MF, CN portal) want to mark subsets
+**Motivation:** consumers (DH, client orgs, CN portal) want to mark subsets
 of rows with visual cues — recently-completed items with a faded
 dashed bar, at-risk items with a red border, externally-blocked
 items with an inline badge — without inventing a new
@@ -1449,7 +1449,7 @@ Prior entry (0.185.35 `d2ac51a`):
 re-copy this bundle into `staticresources/nimbusganttapp.resource`
 when you're ready to adopt the dense-numbering story.
 
-**Motivation:** Glen observed 2026-04-21 that MF-Prod sortOrder
+**Motivation:** the maintainer observed 2026-04-21 that client-production sortOrder
 shows accumulating negatives (`-481`, `-482`, `-1964`) from the
 fractional-midpoint math. Cosmetic, but confusing. The numeric
 `newIndex` contract doesn't give hosts enough info to do dense
@@ -1624,7 +1624,7 @@ finding is now understood. Keeping them would be permanent noise.
 listeners stay in place** for non-LWS hosts (CN React, standalone
 localhost). No regression. `taskAt` is purely additive.
 
-**Known-good arc on glen-walk (logged 2026-04-21):**
+**Known-good arc on a live walkthrough org (logged 2026-04-21):**
 - 0.185.30 drag collision fix — confirmed firing. `[NG dragReparent]`
   lines show `dragSort=` + `collided=` fields + distinct
   `targetSort` values. Tasks move correctly.
@@ -1639,7 +1639,7 @@ DH-side.
 Prior entry (0.185.31 `fd7d023`) — document-level ctx-menu
 listeners for LWS shadow DOM (superseded by 0.185.32 handle method):
 
-DH CC's glen-walk probe 2026-04-21 13:41 UTC confirmed 0.185.29's
+DH CC's live walkthrough probe 2026-04-21 13:41 UTC confirmed 0.185.29's
 ganttEl-scoped pointerdown/contextmenu listeners never fire under
 LWS/Locker — `[DH doc-pd]` and `[DH doc-cm]` fire at the document
 level, but NG's `ganttEl.addEventListener` silently loses the event.
@@ -1658,7 +1658,7 @@ in place for non-LWS environments.
 - `[NG ctx-pd-doc] x y`  — document-level pointerdown hit
 - `[NG ctx-cm-doc] x y`  — document-level contextmenu hit
 
-DH CC — deploy this bundle. Glen-walk right-click should now fire
+DH CC — deploy this bundle. Right-click on a live walkthrough org should now fire
 `[NG ctx-pd-doc]` → `[NG ctx-resolve] resolved=<taskId>` → host's
 `onTaskContextMenu` callback. If `resolved=` is still null, the issue
 is the `lastHoveredTaskId` not being populated (engine `onHover` not
@@ -1671,14 +1671,14 @@ three; no separate deployments needed.
 Prior entry (0.185.30 `ac76036`) — dragReparent collision-with-self
 fix for bucket-edge drops:
 
-Glen's glen-walk session 2026-04-21: T-0114 couldn't move within its
+The maintainer's live walkthrough session 2026-04-21: a ticket couldn't move within its
 own top-priority bucket. Log trail:
 ```
-aboveId=T-0135 aboveSort=13750.25
-belowId=T-0148 belowSort=25687.5625
-→ targetSort=19718.90625   ← T-0114's own current sortOrder
+aboveId=<ticket A> aboveSort=13750.25
+belowId=<ticket B> belowSort=25687.5625
+→ targetSort=19718.90625   ← the dragged ticket's own current sortOrder
 ```
-Every drop in T-0114's natural Y slot computed T-0114's own sortOrder,
+Every drop in the dragged ticket's natural Y slot computed the dragged ticket's own sortOrder,
 so the Apex write was a no-op. DH CC's "top-of-bucket clamp" framing
 was close but the underlying shape is broader: *anywhere in the
 dragged task's natural slot* computes to in-place.
@@ -1694,7 +1694,7 @@ vs `dragRow.midY`:
   dragCurrentSort + nearestBelowSort; or `dragCurrentSort + 1000` when
   no downstairs neighbor (bottom-of-bucket)
 
-Diag log now includes `dragSort=` and `collided=` fields so glen-walk
+Diag log now includes `dragSort=` and `collided=` fields so live walkthrough
 sessions show exactly when the nudge branch fires. Previous "won't
 move" traces will now read `collided=true → targetSort=<nudged>`.
 
@@ -1706,7 +1706,7 @@ covers both fixes.
 Prior entry (0.185.29 `e0e117d`) — ctx-menu diag + elementFromPoint
 fallback:
 
-Glen's probe on `/c/DeliveryTimelineStandalone.app` (2026-04-21)
+The maintainer's probe on `/c/DeliveryTimelineStandalone.app` (2026-04-21)
 proved the prior "LEX swallows contextmenu" narrative wrong — DH's
 document-level `[DH doc-pd]` / `[DH doc-cm]` probes DO fire. What
 failed in 0.185.28 was NG's `fireCtxMenu` resolver returning false
@@ -1719,7 +1719,7 @@ callback never fired.
    - `[NG ctx-pd]   x y tag`            — pointerdown button===2 fires
    - `[NG ctx-cm]   x y tag`            — contextmenu fires
    - `[NG ctx-resolve] target= rowId= last= resolved=`  — resolution
-   Next glen-walk session will tell us whether the listener fires at
+   The next live walkthrough session will tell us whether the listener fires at
    all, and if so which resolution branch failed.
 
 2. **`document.elementFromPoint(clientX, clientY)` fallback** when the
@@ -1745,7 +1745,7 @@ canvas bar, paste the console output. Three possible outcomes:
 Prior entry (0.185.28 `23ce4bb`) — pointerdown ctx-menu fallback for
 LEX/Locker:
 
-DH CC probe on glen-walk 2026-04-21 13:05 UTC confirmed Salesforce
+DH CC probe on a live walkthrough org 2026-04-21 13:05 UTC confirmed Salesforce
 LEX/Locker suppresses the canvas `contextmenu` event before NG's
 listener sees it. The stale warning comment at IIFEApp.ts:749 was
 correct. This release adds a `pointerdown + event.button === 2`
@@ -1764,7 +1764,7 @@ work (popover LWC + Apex `createWorkItemDependency` /
 renders "Delete predecessor → [list]" + "Delete successor → [list]"
 submenus sourced from `dependencies.filter(d => d.target === task.id)`
 / `.source === task.id`. No NG 0.185.29 required. Arrow hit-test path
-(right-click the arrow itself) is deferred until Glen asks for it.
+(right-click the arrow itself) is deferred until the maintainer asks for it.
 
 Non-obvious design note: `preventDefault()` fires only when the host
 has actually consumed the event (callback wired + task resolved at
@@ -1889,7 +1889,7 @@ Prior entry (0.185.25 `df51a3b`) — chrome polish + liveDataUpdate:
    branch was never entering. Replaced the activeElement check with
    own-listener state (`focus`/`blur` on the input toggles a local boolean).
    Works on every surface, no more one-char-at-a-time re-click.
-2. **Auto-Schedule button stays visible** (Glen's call 2026-04-20: "i want it;
+2. **Auto-Schedule button stays visible** (the maintainer's call 2026-04-20: "i want it;
    DH sorts out what it does"). Click still hits the placeholder
    `console.log('[FilterBar] auto-schedule (placeholder)')` stub. Follow-up:
    NG emits an `onAutoSchedule(taskIds?: string[])` callback; DH wires it to
@@ -2049,7 +2049,7 @@ Prior entry (0.183 cut `41ec401`):
 
 ### `cloudnimbustemplatecss.resource` source (Salesforce) / v12 stylesheet path
 
-- Path: `C:\Projects\nimbus-gantt\packages\app\src\templates\cloudnimbus\styles.css`
+- Path: `packages/app/src/templates/cloudnimbus/styles.css`
 - Size: **52,751 bytes**
 - sha256: `2834969004b6c2bc3e4142d9539ec8cf4a55094eeb356668303846e2b0d4a482`
 - **Must re-copy.** `6396556` updated `.ng-expand-icon` with the
@@ -2254,7 +2254,7 @@ ContentArea claims all the surplus below the chrome strips.
 
 ## Opt-in diagnostic emitter (new in `b202a85`)
 
-Cowork's `C:\Projects\nga-verify.js` can cross-reference DOM state with
+Cowork's `nga-verify.js` can cross-reference DOM state with
 library lifecycle events. Default OFF — zero runtime cost on prod.
 
 **Enable before the bundle loads** via any of:
@@ -2267,7 +2267,7 @@ localStorage.setItem('NGA_DIAG', '1');
 window.NGA_DIAG = true;
 
 // 3. URL flag
-// cloudnimbusllc.com/mf/delivery-timeline-v12?nga_diag=1
+// cloudnimbusllc.com/delivery-timeline-v12?nga_diag=1
 ```
 
 For console echoing, also set `window.NGA_DIAG_VERBOSE = true`.
@@ -2423,7 +2423,7 @@ consumer (v10 used the React driver, which had already corrected both).
 | A2 (top-bar controls) | pending | Unpin/Admin/Advisor/v3/API-docs wiring |
 | A6 (progress % toggle) | pending | |
 | A5 (expansion persistence) | pending | Apex coordination likely needed on SF path |
-| A4 (scheduler diff) | pending | discovery-only, stops for Glen's pick |
+| A4 (scheduler diff) | pending | discovery-only, stops for the maintainer's pick |
 | A7 (version string fix) | pending | |
 
 ## Known follow-ups

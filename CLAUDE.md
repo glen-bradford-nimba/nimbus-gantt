@@ -131,7 +131,7 @@ interface GanttDependency {
 
 ## Salesforce Integration
 
-The IIFE build is loaded as a Salesforce Static Resource. The LWC adapter lives at `packages/salesforce-adapter/deliveryNimbusGantt/`. Delivery Hub (at `C:\Projects\Delivery-Hub`) consumes this library via that static resource.
+The IIFE build is loaded as a Salesforce Static Resource. The LWC adapter lives at `packages/salesforce-adapter/deliveryNimbusGantt/`. Delivery Hub (a separate repo) consumes this library via that static resource.
 
 ### LWS (Lightning Web Security) Constraints
 
@@ -167,7 +167,7 @@ Test files live alongside source or in a `__tests__` directory. Framework: Vites
 
 ## Related Projects
 
-- **Delivery Hub** (`C:\Projects\Delivery-Hub`) — Salesforce managed package that consumes Nimbus Gantt. Namespace: `delivery`.
+- **Delivery Hub** (separate repo) — Salesforce managed package that consumes Nimbus Gantt. Namespace: `delivery`.
 - **cloudnimbusllc.com** — Marketing site with architecture docs and walkthroughs
 
 ## Vision

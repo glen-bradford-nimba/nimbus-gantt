@@ -4,8 +4,8 @@ Playwright + pixelmatch tool that compares three renderings of the same gantt:
 
 | Target       | URL                                               | Auth                                             |
 | ------------ | ------------------------------------------------- | ------------------------------------------------ |
-| `v9`         | `http://localhost:3000/mf/delivery-timeline-v9`   | auto on localhost (MFAuthGate bypass)            |
-| `v10`        | `http://localhost:3000/mf/delivery-timeline-v10`  | auto on localhost (MFAuthGate bypass)            |
+| `v9`         | `http://localhost:3000/delivery-timeline-v9`      | auto on localhost (AuthGate bypass)              |
+| `v10`        | `http://localhost:3000/delivery-timeline-v10`     | auto on localhost (AuthGate bypass)              |
 | `salesforce` | Pro Forma Timeline Lightning tab                  | one-shot frontdoor URL via `SF_SESSION_URL` env  |
 
 Pairs compared: `v9-vs-v10` and `v10-vs-salesforce`.
@@ -24,11 +24,13 @@ Thresholds per section:
 - cloudnimbusllc.com dev server running at `http://localhost:3000`
   (from that repo: `npm run dev` or `pnpm dev`)
 - Chromium installed by Playwright (see `npm run install-browsers` below)
+- If the host app serves the timeline pages under a route prefix, set
+  `ROUTE_PREFIX` (e.g. `ROUTE_PREFIX=/some-section`); it is empty by default
 
 ## Install
 
 ```bash
-cd C:/Projects/nimbus-gantt/tools/visual-regression
+cd tools/visual-regression
 npm install
 npx playwright install chromium
 ```

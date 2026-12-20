@@ -14,7 +14,7 @@
 Today, hosts update task data by re-fetching from their backend and calling
 `handle.setData(tasks, deps)`. That works for self-initiated writes — DH
 writes `WorkItem__c`, then re-fetches and repaints. It does **not** work for
-writes initiated by other clients: User A edits a record on MF Prod, User B's
+writes initiated by other clients: User A edits a record on the client production org, User B's
 gantt on `/lightning/n/Delivery_Timeline` shows stale data until they refresh
 the page. Same on cloudnimbusllc.com `/v12`.
 
@@ -335,7 +335,7 @@ Apex side:
 - `WorkItem__c.ClientNonceTxt__c` (write-only-from-LWC, trigger reads to
   populate event field).
 
-DH CC: per Glen's note, this is shovel-ready since `lightning/empApi` is
+DH CC: per the maintainer's note, this is shovel-ready since `lightning/empApi` is
 already wired (PR #723 used it for real-time chat) and
 `WorkItemTriggerHandler.after*` is the publisher home. Adapter is ~30 lines.
 

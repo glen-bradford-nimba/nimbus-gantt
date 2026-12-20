@@ -5,7 +5,7 @@
 This document is the Phase 1A port specification — a complete visual + behavioural blueprint for rebuilding the `DeliveryTimelineV5` experience inside the `nimbus-gantt` package (monorepo) so it can also ship as an LWC inside Delivery Hub.
 
 **Source of truth**:
-- `cloudnimbusllc.com/src/app/mf/delivery-timeline-v5/DeliveryTimelineV5.tsx` (2864 LOC)
+- `cloudnimbusllc.com/src/app/delivery-timeline-v5/DeliveryTimelineV5.tsx` (2864 LOC)
 - `cloudnimbusllc.com/src/components/gantt-demo/FloatingDetailPanel.tsx`
 - `cloudnimbusllc.com/src/components/gantt-demo/PriorityDragSidebar.tsx`
 - `cloudnimbusllc.com/src/components/gantt-demo/AuditListView.tsx`
@@ -218,9 +218,9 @@ const [featureFlags, setFeatureFlags] = useState({
 ### Resource pool state
 ```ts
 const [poolMembers, setPoolMembers] = useState<PoolMember[]>([
-  { name: "Glen",   role: "Principal Engineer", hoursPerMonth: 80, active: true },
-  { name: "Mahi",   role: "SFDC Dev",           hoursPerMonth: 50, active: true },
-  { name: "Antima", role: "SFDC Dev (PT)",      hoursPerMonth: 40, active: true },
+  { name: "Alex",   role: "Principal Engineer", hoursPerMonth: 80, active: true },
+  { name: "Sam",    role: "SFDC Dev",           hoursPerMonth: 50, active: true },
+  { name: "Jordan", role: "SFDC Dev (PT)",      hoursPerMonth: 40, active: true },
 ]);
 ```
 
@@ -508,7 +508,7 @@ Fifteen sections. Each maps to a discrete React component to be extracted during
 **HTML tree**:
 ```
 <div className="bg-white border-b border-slate-200 px-3 py-1.5 flex items-center gap-2 flex-wrap min-w-0 overflow-x-hidden">
-  <span className="text-sm font-bold text-slate-900">MF Delivery Timeline</span>
+  <span className="text-sm font-bold text-slate-900">Delivery Timeline</span>
   <span className="text-[9px] font-bold text-violet-600 bg-violet-50 border border-violet-200 rounded-full px-2 py-0.5">
     v4 · Nimbus Gantt
   </span>
@@ -530,7 +530,7 @@ Fifteen sections. Each maps to a discrete React component to be extracted during
   <button>Fullscreen / Exit Fullscreen</button>
   <button>Admin</button>
   <button>Advisor</button>
-  <Link href="/mf/delivery-timeline-v3">v3 (Canvas)</Link>
+  <Link href="/delivery-timeline-v3">v3 (Canvas)</Link>
 </div>
 ```
 
@@ -1166,7 +1166,7 @@ interface Props {
       {auditSubmitting ? "Committing…" : "📤 Submit + commit"}
     </button>
     <button className="text-[11px] font-bold px-3 py-1 rounded bg-white text-slate-700 border border-slate-300 hover:border-rose-400 hover:text-rose-600" data-testid="audit-reset-btn">↺ Reset</button>
-    <Link href="/mf/delivery-timeline-v8-api" className="text-[10px] text-slate-500 hover:text-fuchsia-600 underline decoration-dotted shrink-0" title="API docs — how to automate submits">API docs</Link>
+    <Link href="/delivery-timeline-v8-api" className="text-[10px] text-slate-500 hover:text-fuchsia-600 underline decoration-dotted shrink-0" title="API docs — how to automate submits">API docs</Link>
   </div>
   {auditResult && (
     <div className={`mt-1.5 text-[11px] ${auditResult.ok ? "text-emerald-700" : "text-rose-700"}`}>
@@ -1507,7 +1507,7 @@ Tooltip:
       <div className="flex items-center gap-2 mr-2">
         <span className="text-sm font-bold text-slate-900">Audit view</span>
         <span className="text-xs text-slate-400">·</span>
-        <Link href="/mf/delivery-timeline-v6/help" className="text-xs text-blue-600 hover:text-blue-800 underline decoration-dotted">? Help</Link>
+        <Link href="/delivery-timeline-v6/help" className="text-xs text-blue-600 hover:text-blue-800 underline decoration-dotted">? Help</Link>
       </div>
       {/* KPI pills */}
       <div className="flex items-center gap-3 text-xs">
@@ -1611,7 +1611,7 @@ Tooltip:
 - Audit via `computeAuditScore(item, items)` — each item gets `issues[]` + `flags` + `score`
 - Filter chips narrow by audit flags; search narrows by haystack of title/name/owner/mfRef/notes/status
 - Export menu: 3 formats (JSON, CSV, Markdown) × 2 scopes (proposal-ready vs full)
-- Intra-bucket reorder not wired yet — spec comment "lands when Glen asks for it"
+- Intra-bucket reorder not wired yet — spec comment "lands when the maintainer asks for it"
 
 ---
 

@@ -107,7 +107,7 @@ Verified in `IIFEApp.ts`:
 
 ## 3. Gaps that block Phase 3 (ship v10 route)
 
-**None.** Phase 3 can build the `/mf/delivery-timeline-v10` route against the current package. The React driver accepts `template="cloudnimbus"`, overrides, engine, data, onPatch. Stylesheet loads via `import '@nimbus-gantt/app/src/templates/cloudnimbus/styles.css'` in the consumer's app entry (confirmed path works — file is 48.5 KB of Phase 1B extracted Tailwind). IIFE path is wired but Phase 3 ships the React path anyway.
+**None.** Phase 3 can build the `/delivery-timeline-v10` route against the current package. The React driver accepts `template="cloudnimbus"`, overrides, engine, data, onPatch. Stylesheet loads via `import '@nimbus-gantt/app/src/templates/cloudnimbus/styles.css'` in the consumer's app entry (confirmed path works — file is 48.5 KB of Phase 1B extracted Tailwind). IIFE path is wired but Phase 3 ships the React path anyway.
 
 ---
 
@@ -147,9 +147,9 @@ All of these are fine to leave for later — none affect Phase 3 visual parity:
 
 ## 6. Next action for Phase 3
 
-Create `/mf/delivery-timeline-v10` on cloudnimbusllc.com:
+Create `/delivery-timeline-v10` on cloudnimbusllc.com:
 
-1. Copy the v9 page file to `/mf/delivery-timeline-v10/page.tsx`.
+1. Copy the v9 page file to `/delivery-timeline-v10/page.tsx`.
 2. Replace the current renderer with:
    ```tsx
    import { NimbusGanttApp } from '@nimbus-gantt/app';

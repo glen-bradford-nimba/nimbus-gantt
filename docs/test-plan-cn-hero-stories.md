@@ -561,6 +561,6 @@ Each agent must:
    diag emissions are clean, no console errors.
 
 When all 9 agents return PASS, every shipped feature has been
-exercised by an autonomous test that mirrors a real user crisis. Glen
+exercised by an autonomous test that mirrors a real user crisis. The maintainer
 gets to do whatever he wants instead of regression-testing. That is
 the day saved.

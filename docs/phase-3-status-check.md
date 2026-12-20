@@ -3,7 +3,7 @@
 **Date:** 2026-04-13
 **Auditor:** Opus 4.6 (1M ctx) — independent status-check agent
 **Subject:** Phase 3 self-report at `docs/phase-3-status.md` (implementation agent's claims)
-**Scope:** Confirm `/mf/delivery-timeline-v10` ships cleanly, v5/v8/v9 unmodified, adapter wiring correct, and Phase 4 prereqs are in place.
+**Scope:** Confirm `/delivery-timeline-v10` ships cleanly, v5/v8/v9 unmodified, adapter wiring correct, and Phase 4 prereqs are in place.
 
 ---
 
@@ -11,15 +11,15 @@
 
 Phase 3 is functionally complete. v10 route exists, compiles, serves HTTP 200, loads the template stylesheet chunk, and the monorepo wiring resolves cleanly. v5/v8/v9 are byte-for-byte unmodified. Adapter field mapping and mutation method names are accurate against the real `useProFormaState` hook.
 
-**Why not a clean GO?** The live smoke test could only validate the MFAuthGate shell (both v9 and v10 return identical unauthenticated HTML — the gantt chrome never renders via SSR). Post-login visual parity has NOT been validated by this agent. That requires a browser-session check (Phase 3b).
+**Why not a clean GO?** The live smoke test could only validate the AuthGate shell (both v9 and v10 return identical unauthenticated HTML — the gantt chrome never renders via SSR). Post-login visual parity has NOT been validated by this agent. That requires a browser-session check (Phase 3b).
 
 ---
 
 ## 2. Sacred files check — **PASS**
 
-`git diff HEAD -- src/app/mf/delivery-timeline-v5 src/app/mf/delivery-timeline-v8 src/app/mf/delivery-timeline-v9` returns **zero bytes** of diff.
+`git diff HEAD -- src/app/delivery-timeline-v5 src/app/delivery-timeline-v8 src/app/delivery-timeline-v9` returns **zero bytes** of diff.
 
-Only untracked additions in the v10 tree (correct) and one pre-existing untracked file `src/app/mf/delivery-timeline-v5/ProFormaAdapter.tsx` that was NOT created by Phase 3 (confirmed by Phase 3 self-report §6; git log shows no commit history for it, and the file mtime predates Phase 3 work).
+Only untracked additions in the v10 tree (correct) and one pre-existing untracked file `src/app/delivery-timeline-v5/ProFormaAdapter.tsx` that was NOT created by Phase 3 (confirmed by Phase 3 self-report §6; git log shows no commit history for it, and the file mtime predates Phase 3 work).
 
 v8 and v9 are 21-line `page.tsx` files that import `DeliveryTimelineV5` directly — so "keeping v5 untouched" is equivalent to keeping v8 and v9 functional. Verified.
 
@@ -29,21 +29,21 @@ v8 and v9 are 21-line `page.tsx` files that import `DeliveryTimelineV5` directly
 
 | Check | Result |
 |-------|--------|
-| `page.tsx` matches v8's pattern (MFAuthGate + metadata export) | PASS |
+| `page.tsx` matches v8's pattern (AuthGate + metadata export) | PASS |
 | `DeliveryTimelineV10.tsx` imports `NimbusGanttApp` from `@nimbus-gantt/app` | PASS |
 | Template stylesheet imported via aliased `@nimbus-gantt/app/styles.css` | PASS |
 | `ProFormaAdapter.tsx` uses `NormalizedTask` + `TaskPatch` types from package | PASS |
 | `next build` Turbopack compile step | PASS (65s, "Compiled successfully") |
 | `next build` TypeScript step | FAIL but pre-existing (`vite.salesforce.config.ts` missing vite dep) — not caused by v10, present on `master` without Phase 3 work |
-| Dev server HTTP 200 on `/mf/delivery-timeline-v10` | PASS (112,090 bytes) |
-| Dev server HTTP 200 on `/mf/delivery-timeline-v9` | PASS (113,679 bytes) |
+| Dev server HTTP 200 on `/delivery-timeline-v10` | PASS (112,090 bytes) |
+| Dev server HTTP 200 on `/delivery-timeline-v9` | PASS (113,679 bytes) |
 | Cloudnimbus template CSS chunk emitted (`nimbus-gantt_packages_app_src_templates_cloudnimbus_styles_a8442ab0.css`) | PASS — visible in v10 HTML `<link>` tags |
 
 ---
 
 ## 4. Adapter correctness — **PASS**
 
-Verified against `C:/Projects/cloudnimbusllc.com/src/hooks/useProFormaState.ts`:
+Verified against `cloudnimbusllc.com/src/hooks/useProFormaState.ts`:
 
 | Adapter call | Hook method exists? | Signature match? |
 |---|---|---|
@@ -90,7 +90,7 @@ Dev server on port 3099:
 - v9 → HTTP 200, 113,679 bytes
 - v10 → HTTP 200, 112,090 bytes
 
-Both routes return the MFAuthGate sign-in shell (31 `<div>` elements, 2 `MFAuthGate` markers, identical first-3 buttons). Neither SSR-renders the gantt chrome because MFAuthGate short-circuits before mounting children.
+Both routes return the AuthGate sign-in shell (31 `<div>` elements, 2 `AuthGate` markers, identical first-3 buttons). Neither SSR-renders the gantt chrome because AuthGate short-circuits before mounting children.
 
 | Metric | v9 | v10 |
 |---|---|---|
@@ -112,9 +112,9 @@ First 20 classnames from v10 (all Tailwind utilities from the marketing shell):
 
 | What Phase 4 needs | Path | Verified? |
 |---|---|---|
-| IIFE bundle for Salesforce Static Resource | `C:/Projects/nimbus-gantt/packages/app/dist/nimbus-gantt-app.iife.js` (205 KB, `var NimbusGanttApp = function(exports) { ... }`) | PASS |
-| Template CSS for Salesforce Static Resource | `C:/Projects/nimbus-gantt/packages/app/src/templates/cloudnimbus/styles.css` (726 lines, Tailwind utilities + ng-* overrides, no runtime Tailwind dep) | PASS |
-| ES module (optional, if SF ever imports as ESM) | `C:/Projects/nimbus-gantt/packages/app/dist/nimbus-gantt-app.es.js` (195 KB) | PASS |
+| IIFE bundle for Salesforce Static Resource | `packages/app/dist/nimbus-gantt-app.iife.js` (205 KB, `var NimbusGanttApp = function(exports) { ... }`) | PASS |
+| Template CSS for Salesforce Static Resource | `packages/app/src/templates/cloudnimbus/styles.css` (726 lines, Tailwind utilities + ng-* overrides, no runtime Tailwind dep) | PASS |
+| ES module (optional, if SF ever imports as ESM) | `packages/app/dist/nimbus-gantt-app.es.js` (195 KB) | PASS |
 | Adapter contract for SF LWC wrapper | `NimbusGanttApp({ template: 'cloudnimbus', data: NormalizedTask[], onPatch: (TaskPatch) => void, engine: { NimbusGantt, PriorityGroupingPlugin, hoursWeightedProgress } })` — matches v10's call site in `DeliveryTimelineV10.tsx` | PASS |
 | Stylesheet URL wiring for IIFE mode | LWC wrapper must pass `overrides.stylesheet.url = <static-resource-URL>` at `mount()` time, OR set `cloudnimbusTemplate.stylesheet.url` before mount. Template defines `importedByBundler: true` for React path only; IIFE consumers must provide URL. | FLAGGED in phase-3-status §8 — Phase 4 must explicitly verify the call site or `ensureTemplateCss` silently no-ops and Tailwind won't resolve in SF. |
 
@@ -124,9 +124,9 @@ Suggested SF Static Resource names (per phase-3-status §8): `cloudnimbusTemplat
 
 ## 8. Gaps for Phase 3b (visual parity)
 
-The audit could not perform post-login visual diff via curl (MFAuthGate is client-side after initial load; requires browser automation). Phase 3b should:
+The audit could not perform post-login visual diff via curl (AuthGate is client-side after initial load; requires browser automation). Phase 3b should:
 
-1. **Authenticated DOM diff:** use Playwright to sign in, screenshot both `/mf/delivery-timeline-v9` and `/mf/delivery-timeline-v10` at 1440×900, count post-auth `<div>`s in the gantt tree, count elements carrying `nga-*` or `data-slot` in v10, count `grouping-bar`/`priority-group` in v9. If v10 shows an empty slot tree (toolbar missing, sidebar missing), drop to HOLD and fix before Phase 4.
+1. **Authenticated DOM diff:** use Playwright to sign in, screenshot both `/delivery-timeline-v9` and `/delivery-timeline-v10` at 1440×900, count post-auth `<div>`s in the gantt tree, count elements carrying `nga-*` or `data-slot` in v10, count `grouping-bar`/`priority-group` in v9. If v10 shows an empty slot tree (toolbar missing, sidebar missing), drop to HOLD and fix before Phase 4.
 2. **Drag-reparent exercise:** drag one item from NOW→NEXT in v10, confirm state flows `onPatch` → `moveToGroup` → rerender → bucket reassigned. Confirms §4 wiring at runtime, not just statically.
 3. **Stats panel numerics:** v9 and v10 must show identical total-hours / item counts given the same seed data (both consume `useProFormaState` → identical baseline).
 
@@ -138,7 +138,7 @@ None of these block Phase 4 starting. They block the "v10 visually matches v9" a
 
 **Start here:**
 
-1. Build the IIFE — already done, at `packages/app/dist/nimbus-gantt-app.iife.js` (205 KB). Confirm build is current: `cd C:/Projects/nimbus-gantt/packages/app && npm run build`.
+1. Build the IIFE — already done, at `packages/app/dist/nimbus-gantt-app.iife.js` (205 KB). Confirm build is current: `cd packages/app && npm run build`.
 2. Upload two Static Resources to the target Salesforce scratch/sandbox:
    - `cloudnimbusTemplateCss` ← `packages/app/src/templates/cloudnimbus/styles.css` (text/css, Public)
    - `nimbusGanttAppIife` ← `packages/app/dist/nimbus-gantt-app.iife.js` (application/javascript, Public)

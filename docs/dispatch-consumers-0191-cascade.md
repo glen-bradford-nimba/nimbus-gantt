@@ -1,4 +1,4 @@
-# Dispatch: 0.191.0 consumer cascade (DH-CC + CN-CC + Glen)
+# Dispatch: 0.191.0 consumer cascade (DH-CC + CN-CC)
 
 **Cut by:** NG CC
 **Date:** 2026-05-11
@@ -16,8 +16,8 @@ unless an explicit follow-up dispatch goes the other way.
 ## DH CC — pull master, re-copy app bundle, wire three things
 
 **Bundle re-copy:**
-- Source: `C:\Projects\nimbus-gantt\packages\app\dist\nimbus-gantt-app.iife.js`
-- Target: `C:\Projects\Delivery-Hub\force-app\main\default\staticresources\nimbusganttapp.resource`
+- Source: `packages/app/dist/nimbus-gantt-app.iife.js`
+- Target: `Delivery-Hub/force-app/main/default/staticresources/nimbusganttapp.resource`
 - After copy: redeploy the static resource. `nimbusgantt.resource` does
   NOT need re-copy.
 
@@ -89,9 +89,9 @@ DH-side bridge work (per the strategic analysis):
 
 **(3) Layer 0 Watcher — `DeliveryWatcherService` + daily Slack digest.**
 Independently surfaced by the strategic analysis as THE keystone for
-delegating other work. Per `docs/SUBTRACT_GLEN_ROADMAP_2026-04-24.md`,
+delegating other work. Per `docs/DELEGATION_ROADMAP_2026-04-24.md`,
 SLA fields + escalation rules + Slack service already exist; ~16h of
-composition (3-PR MVP). No NG dependency. Highest leverage on Glen's
+composition (3-PR MVP). No NG dependency. Highest leverage on the maintainer's
 day-to-day burden.
 
 **(4) Lower-effort polish (shovel-ready):** Brand-neutralize 3
@@ -106,28 +106,28 @@ Flip 6 report date filters to `INTERVAL_CUSTOM`+All-Time. Total ~3-4h.
 
 **Bundle re-copy:**
 - Sources:
-  - `C:\Projects\nimbus-gantt\packages\core\dist\nimbus-gantt.iife.js`
+  - `packages/core/dist/nimbus-gantt.iife.js`
     (unchanged from 0.190.2 — only re-copy if you haven't already)
-  - `C:\Projects\nimbus-gantt\packages\app\dist\nimbus-gantt-app.iife.js`
+  - `packages/app/dist/nimbus-gantt-app.iife.js`
     (must re-copy for 0.191.0)
-- Target: `C:\Projects\cloudnimbusllc.com\public\nimbus-gantt.iife.js`
+- Target: `cloudnimbusllc.com/public/nimbus-gantt.iife.js`
   + `nimbus-gantt-app.iife.js`
 - Update `BUNDLE_VERSION` constant in
-  `src/app/mf/delivery-timeline-v12/DeliveryTimelineV12.tsx` from
+  `src/app/delivery-timeline-v12/DeliveryTimelineV12.tsx` from
   `05a8aff` (0.190.0) to `3990764` (0.191.0).
 
-**(1) Wire `/mf/auto-schedule-walkthrough` to a live NG.** Page exists
+**(1) Wire `/auto-schedule-walkthrough` to a live NG.** Page exists
 as a concept doc; replace the static content with an actual mounted
 v12 gantt that has `AutoSchedulePlugin` installed and a "Reschedule"
 button that fires `autoSchedule:run`. Pair with a "drag a finish date,
 watch successors cascade" interaction. The stakeholder-facing visual
-that closes the MF Phase 3 forecasting pitch.
+that closes the Phase 3 forecasting pitch.
 
-**(2) Fix `/mf/charts/capacity` — Developer Capacity Heatmap.** Has
+**(2) Fix `/charts/capacity` — Developer Capacity Heatmap.** Has
 been a "Planned" placeholder for 3+ weeks. ProForma seed has hour
 data. Use `HeatmapViewPlugin` (now documented in the Available
 Plugins table) or a vanilla ECharts heatmap fed from the same data
-source the other 3 charts use. Glen's hours-forecast-plan asks for
+source the other 3 charts use. The maintainer's hours-forecast-plan asks for
 exactly this view; broken-promise pages on stakeholder URLs erode
 credibility.
 
@@ -135,15 +135,15 @@ credibility.
 asserting the `BUNDLE_VERSION` constant matches the sha256 of
 `/public/nimbus-gantt-app.iife.js` would catch the entire class of
 bundle-version-vs-source-version drift that's bit you in
-`HANDOFF_FROM_DH_CLAUDE.md` and Glen's memory. ~30 min of CI work,
+`HANDOFF_FROM_DH_CLAUDE.md` and the maintainer's memory. ~30 min of CI work,
 prevents an entire failure mode at PR-time.
 
 **(4) Retire `src/lib/nimbus-gantt-app/` + dead v3-v11 routes.** Per
-v12 page header comment + Glen's memory
+v12 page header comment + the maintainer's memory
 (`project_sf_adapter_dead.md`), 8 importers still hot. Migrate them
 to `@nimbus-gantt/core` or to script-loading the IIFE, then nuke the
 vendored copy. v3-v11 (10 routes total) appear to be sediment;
-confirm with Glen which (if any) need to stay as reference, archive
+confirm with the maintainer which (if any) need to stay as reference, archive
 the rest.
 
 **(5) Hero stories for AutoSchedule + CriticalPath + RiskAnalysis.**
@@ -152,34 +152,6 @@ None showcase the temporal-canvas triad (now auto-installed) or
 the CPM/analytics plugins. A "what slips if this slips?" CPM demo
 + a "Monte Carlo over your delivery dates" page would land cleanly
 on the AutoSchedule walkthrough cascade.
-
----
-
-## Glen — glenbradford.com `/consulting` is broken
-
-The page still has literal `{{CALENDLY_URL}}` placeholder tokens at
-`src/app/consulting/page.tsx:19-25`. This is the ONLY converting
-surface for Cloud Nimbus pipeline. ~30 min of edits gated on three
-decisions only you can make:
-
-1. Calendly URL — pick one (or pick a Cal.com / SavvyCal alternative).
-2. Three testimonials — Mahipal Jyani (Untangle It), a DH client,
-   and... ?
-3. Capacity / rate framing — keep the $10K/hr quote, or shift to
-   retainer/value framing per `/fractional-architect`?
-
-Side note from the strategic analysis: the `glenbradford-salesforce`
-subdomain (`/hire-me`, `/career-guide`, `/mistakes`,
-`/delivery-hub-roi`, `/appexchange-listing-checklist`) is a much
-cleaner Cloud Nimbus hiring + product funnel than the main domain
-trying to be both personal-brand and B2B. Push that as the public
-face and stop making `glenbradford.com` do double duty.
-
-Also: the `Act As If` framework + voice profile + 886 pages of
-context across glenbradford repos = best fine-tune corpus for a
-$29-$99 productized course OR a "voice-trained Glen-bot" on
-`/consulting`. Lowest-effort revenue diversification beyond
-consulting. Track as a side-quest, not in the way of the cascade.
 
 ---
 

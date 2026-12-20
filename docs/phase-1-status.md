@@ -98,4 +98,4 @@ One strategic reminder for Phase 2: the plan says "no static inline styles — o
 
 ---
 
-**File:** `C:\Projects\nimbus-gantt\docs\phase-1-status.md`
+**File:** `docs/phase-1-status.md`

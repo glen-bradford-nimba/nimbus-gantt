@@ -168,7 +168,7 @@ visibility.
 
 1. **Ship a CHANGELOG entry** for `@nimbus-gantt/app` that cross-links
    these docs once v10 is published to npm / the cloudnimbusllc.com
-   `/mf/delivery-timeline-v10` route goes live. The docs land standalone
+   `/delivery-timeline-v10` route goes live. The docs land standalone
    in the repo; they should get a release-note pointer.
 
 2. **Publish the docs** as a navigable site. GitHub renders them fine in

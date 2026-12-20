@@ -5,7 +5,7 @@ panel, modal, tooltip, and menu in the app/template layer.
 
 ## Why this exists
 The product runs on two surfaces — **cloudnimbusllc.com (web)** and **Delivery
-Hub (Salesforce/LWS)** — plus the demo. Glen's standing requirement: *"I want it
+Hub (Salesforce/LWS)** — plus the demo. The maintainer's standing requirement: *"I want it
 to look the same whether you're in Cloud Nimbus LLC or Salesforce."* The only
 way to guarantee that is to be deliberate about **where a thing's UI is
 rendered**. This doc names the rule so we stop re-litigating it per-button.

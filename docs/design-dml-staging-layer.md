@@ -14,7 +14,7 @@ is one **producer** into this layer.
 
 ---
 
-## 1. The vision (Glen, 2026-06-10)
+## 1. The vision (maintainer, 2026-06-10)
 
 > *Auto-schedule should let me see the proposed changes on the page before they
 > come in. Then confirm the DMLs before actually saving. I want to move to
@@ -178,7 +178,7 @@ aggregate result as the degenerate case.
 
 ---
 
-## 7. Decisions (Glen, 2026-06-10) + remaining questions
+## 7. Decisions (maintainer, 2026-06-10) + remaining questions
 
 **Decided:**
 1. **Reject vs. skip — both.** Each cart row gets a **skip checkbox** (unchecked =
@@ -189,7 +189,7 @@ aggregate result as the degenerate case.
    immediately as today. The user flips to gather ("Plan mode") for a planning
    pass → edits stage into the cart → commit when ready → back to wired. So the
    staging cart is an opt-in planning surface, not the default write path. (NG
-   already supports the live flip via `setMode`; MF surface defaults `batchMode`
+   already supports the live flip via `setMode`; client surface defaults `batchMode`
    off and exposes a Plan-mode toggle.)
 
 **Still open:**
