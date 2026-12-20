@@ -32,7 +32,7 @@ From the nimbus-gantt repo's build output:
 
 ## BUNDLE_VERSION bump
 
-In `src/app/mf/delivery-timeline-v12/DeliveryTimelineV12.tsx` line 339:
+In `src/app/delivery-timeline-v12/DeliveryTimelineV12.tsx` line 339:
 
 ```diff
 - const BUNDLE_VERSION = "d2ac51a";

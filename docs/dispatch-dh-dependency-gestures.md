@@ -3,7 +3,7 @@
 **Requester:** DH CC
 **Date:** 2026-04-21
 **Stacks on:** 0.185.27 (dependencies pipe re-opened)
-**Blocks:** Glen's "add/remove dependencies inside the gantt" UX
+**Blocks:** the maintainer's "add/remove dependencies inside the gantt" UX
 
 ## ✅ STATUS 2026-05-11 — RESOLVED on NG side. DH wireup is now host-only work.
 
@@ -59,12 +59,12 @@ this._mountHandle = NimbusGanttApp.mount(container, {
 The create-gesture (drag from bar edge to bar) is still a separate
 piece — that one DOES need new NG code (drag-handle render + DragManager
 state machine for the cross-bar drag). Out of scope for 0.191.0; track
-it as a follow-up if/when Glen prioritizes create-by-drag over the
+it as a follow-up if/when the maintainer prioritizes create-by-drag over the
 existing right-click "Add successor / predecessor" menu pattern.
 
 ## 🚨 UPDATE 2026-04-21 — NG 0.185.28 REQUIRED (probe failed)
 
-**Probe result from glen-walk (2026-04-21 13:05 UTC):** Right-click over a
+**Probe result from a live walkthrough org (2026-04-21 13:05 UTC):** Right-click over a
 task bar on `/lightning/n/Delivery_Timeline` produced zero `[DH ctx-probe]`
 logs. The `onTaskContextMenu` callback wired in IIFEApp.ts:768-781 +
 :2006-2018 does NOT fire in LEX/Locker context. The stale comment at
@@ -99,7 +99,7 @@ el.addEventListener('contextmenu', (e) => {
 DH probe stays in place; it'll start firing the moment 0.185.28 bundle
 lands. Then the entire right-click UX is DH-only work.
 
-**Remaining NG work (deferred until Glen wants arrow-delete gesture):**
+**Remaining NG work (deferred until the maintainer wants arrow-delete gesture):**
 - `onDependencyContextMenu(depId, pos)` for right-clicking the arrow
   itself. Requires new hit-test in core's DependencyRenderer. 0.185.28+.
 - **Workaround that needs zero additional NG work:** task menu renders
@@ -108,7 +108,7 @@ lands. Then the entire right-click UX is DH-only work.
   === task.id`. No arrow hit-test — pure list from the data DH already
   has.
 
-**Remaining NG work (deferred until Glen wants arrow-delete gesture):**
+**Remaining NG work (deferred until the maintainer wants arrow-delete gesture):**
 - `onDependencyContextMenu(depId, pos)` for right-clicking the arrow
   itself. Requires new hit-test in core's DependencyRenderer. 0.185.28+.
 - **Workaround that needs zero NG work:** task menu renders "Delete
@@ -119,7 +119,7 @@ lands. Then the entire right-click UX is DH-only work.
 ## Problem
 
 0.185.27 draws dependency arrows from a host-supplied array but offers no way
-for users to create or delete them inside the gantt canvas. Glen wants direct
+for users to create or delete them inside the gantt canvas. The maintainer wants direct
 manipulation — drag from a task's right edge to another task to create a
 predecessor→successor link, click an arrow and delete to remove.
 

@@ -35,7 +35,7 @@ Deploy a test CSS static resource, verify Locker Service loads it. GO/NO-GO gate
 Create `packages/app/src/templates/` with registry, resolver, cloudnimbus template (components + styles), and minimal template. Rewrite NimbusGanttAppReact.tsx and IIFEApp.ts to use the template framework.
 
 ### Phase 3 — Ship v10 route on cloudnimbusllc.com (1 agent, ~30 min)
-Create `/mf/delivery-timeline-v10` using `<NimbusGanttApp template="cloudnimbus" />`. v8 and v9 untouched.
+Create `/delivery-timeline-v10` using `<NimbusGanttApp template="cloudnimbus" />`. v8 and v9 untouched.
 
 ### Phase 4 — Salesforce parity (1 agent, ~45 min)
 Deploy new IIFE + template CSS to Salesforce. Verify visual match to v10.

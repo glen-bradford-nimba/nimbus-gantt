@@ -2,7 +2,7 @@
 
 **Cut:** 0.194.0 (branch `feat/0.194.0-tooltip-v2` → merged `master`)
 **Builds on:** 0.193.0 (`docs/dispatch-consumers-0193-tooltip-hittest.md`).
-**Origin:** Glen — *"a lot more we can do on the mouseover to make it
+**Origin:** the maintainer — *"a lot more we can do on the mouseover to make it
 actually useful."* Three additive pieces, all at the NG substrate so DH/CN
 inherit on a core-bundle re-copy.
 

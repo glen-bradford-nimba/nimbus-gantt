@@ -1,8 +1,8 @@
 # Dispatch — "Gate EVERYTHING behind Review & Commit" + cycle-time (2026-06-27)
 
-**From:** NG-CC · **To:** DH-CC + NG-CC · **Trigger:** Glen, after the MF-Prod 0.290 live pass.
+**From:** NG-CC · **To:** DH-CC + NG-CC · **Trigger:** the maintainer, after the 0.290 live pass on a client production org.
 
-Glen's ask, verbatim intent: *"I thought the whole idea was to put everything behind review and commit — not just gantt
+The maintainer's ask, verbatim intent: *"I thought the whole idea was to put everything behind review and commit — not just gantt
 drags but every change made through that component — staged DML with review & commit. And right now when I click Review
 & commit it doesn't work."*
 
@@ -51,7 +51,7 @@ The audit buffer only catches edits that flow through NG's PATCH path. These cur
 
 ---
 
-## 🚀 Cycle-time (Glen: "how do we cut down test cycle time")
+## 🚀 Cycle-time (maintainer: "how do we cut down test cycle time")
 
 The 0.207.x bugs slipped because the audit-pass commit path was only ever **reasoned through, never executed** — and
 scratch orgs gave false green (clean non-namespaced data can't reproduce prod/namespace/embedded-mode bugs).
@@ -60,5 +60,5 @@ scratch orgs gave false green (clean non-namespaced data can't reproduce prod/na
   path headlessly against the built bundle in seconds. **Run before any NG audit-pass merge.** This is plain state
   logic, not LWS — only genuine `document`-sandbox behavior needs a real org.
 - **DH:** verify code on **dh-parent via direct `cci/sf deploy` (~min)**, not the promote→install→click chain; read
-  **MF-Prod directly via SOQL + create-path debug logs** for prod-only/namespace issues instead of waiting on a
-  click-through. Add a **namespaced sandbox** to the path so managed-package bugs surface before MF-Prod.
+  **the client production org directly via SOQL + create-path debug logs** for prod-only/namespace issues instead of waiting on a
+  click-through. Add a **namespaced sandbox** to the path so managed-package bugs surface before the client production org.

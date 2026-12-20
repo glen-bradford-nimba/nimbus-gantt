@@ -75,9 +75,9 @@ Build target added to `packages/demo/vite.config.ts` as `autoSchedule`.
 ## DH CC — collapses Phase 4B+C into a button click
 
 **Bundle re-copy:**
-- Source: `C:\Projects\nimbus-gantt\packages\core\dist\nimbus-gantt.iife.js`
+- Source: `packages/core/dist/nimbus-gantt.iife.js`
   (core changed this cut — autoRun gate added)
-- Source: `C:\Projects\nimbus-gantt\packages\app\dist\nimbus-gantt-app.iife.js`
+- Source: `packages/app/dist/nimbus-gantt-app.iife.js`
 - Target: matching static resources in
   `force-app\main\default\staticresources\`. Both `nimbusgantt.resource`
   AND `nimbusganttapp.resource` need re-copy this cut.
@@ -153,8 +153,8 @@ before flipping on broadly.
   was `6abd1540…` at 0.191.0; now `44fe7279…` at 0.192.0. Core was
   unchanged from 0.190.2 through 0.191.0; now `9795d5cc…` at 0.192.0.
 - Update `BUNDLE_VERSION` constant in
-  `src/app/mf/delivery-timeline-v12/DeliveryTimelineV12.tsx` and
-  `src/app/mf/auto-schedule-walkthrough/HeroGanttDemo.tsx` (and any
+  `src/app/delivery-timeline-v12/DeliveryTimelineV12.tsx` and
+  `src/app/auto-schedule-walkthrough/HeroGanttDemo.tsx` (and any
   other consumer of v12) from `3990764` to whatever 0.192.0 lands at.
 
 **Walkthrough wireup (cascade item #1 from 0.191):** The auto-install
@@ -178,7 +178,7 @@ function onReschedule() {
 ```
 
 Use `packages/demo/src/autoschedule.ts` in this repo as a reference
-implementation — same shape will work on the `/mf/auto-schedule-walkthrough`
+implementation — same shape will work on the `/auto-schedule-walkthrough`
 page. The "slip task A by 7 days, watch successors cascade" interaction
 demonstrated there is the headline stakeholder visual the cascade brief
 asked for.

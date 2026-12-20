@@ -1,6 +1,6 @@
 # Dispatch: DH — wire dependencies through getGanttDependencies
 
-**Requester:** NG CC (glen-bradford-nimba)
+**Requester:** NG CC
 **Date:** 2026-04-21
 **Pairs with:** NG 0.185.27 — re-exposes `dependencies` on IIFE init + setData
 
@@ -101,7 +101,7 @@ have a fresh deps array.)
   FS dependency. Delete via context menu. Requires onDependencyClick
   + new DragManager mode + Apex insert/delete endpoints.
 
-## Verify on glen-walk
+## Verify on a live walkthrough org
 
 After NG 0.185.27 static resource is installed and DH PR lands:
 
@@ -124,7 +124,7 @@ shouldn't merge until the NG static resource is deployed. Otherwise
 the LWC passes a `dependencies` prop that older NG bundles ignore —
 no error, just no arrows.
 
-## Answers to open questions (confirmed by Glen 2026-04-21)
+## Answers to open questions (confirmed by the maintainer 2026-04-21)
 
 1. **`showCompleted: true` for v0.** Keep it simple — dangling arrows to
    hidden tasks are rare and NG renders them gracefully. Tighten later
@@ -137,4 +137,4 @@ no error, just no arrows.
    returning `[]` for the happy path, and a second test with one dep to
    verify the `dependencyType` → `type` mapping.
 
-Ping NG CC when shipped so we can verify end-to-end on glen-walk.
+Ping NG CC when shipped so we can verify end-to-end on a live walkthrough org.

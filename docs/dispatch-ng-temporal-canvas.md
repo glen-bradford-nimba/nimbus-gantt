@@ -9,7 +9,7 @@
 
 ---
 
-## Design constraint (Glen's framing)
+## Design constraint (the maintainer's framing)
 
 > "...all great potential functionality that doesn't really change anything we're currently doing unless it is enabled so it's like no harm and great potential benefits"
 
@@ -208,7 +208,7 @@ gantt.use(HistoryPlugin({                // separate plugin — owns the patch l
 
 ## Plugin 3: `HistoryStripPlugin` — 0.188.0
 
-A horizontal strip docked above the timeline canvas. Renders annotations as time-anchored markers — comments, decisions, agent suggestions, "Glen viewed this 3pm Tuesday."
+A horizontal strip docked above the timeline canvas. Renders annotations as time-anchored markers — comments, decisions, agent suggestions, "Alex viewed this 3pm Tuesday."
 
 ```ts
 gantt.use(HistoryStripPlugin({
@@ -225,7 +225,7 @@ gantt.use(HistoryStripPlugin({
 gantt.history.appendAnnotation({
   kind: 'comment',
   taskId: 'wi-42',
-  payload: { author: 'Glen', text: 'Pushed back due to legal review' },
+  payload: { author: 'Alex', text: 'Pushed back due to legal review' },
 });
 ```
 

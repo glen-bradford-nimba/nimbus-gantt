@@ -3,7 +3,7 @@
 **Date:** 2026-04-14
 **Branch:** `feat/priority-grouping-v5-port`
 **Commit under review:** `0ae1a72b` — "feat(gantt): Phase 4 — Salesforce consumes v10 template framework"
-**Scratch org:** `Delivery Hub__dev` (test-bcqaurrchjr9@example.com, `00DO300000PxVm9MAF`)
+**Scratch org:** `Delivery Hub__dev` (test-user@example.com, `<scratch org id>`)
 
 ---
 
@@ -39,7 +39,7 @@ Line 124:                 cssUrl: CLOUDNIMBUS_CSS,
 
 Deployed file matches local repo verbatim — namespace tokens correctly stripped, CSS URL passed into the v10 mount call.
 
-Source path (local): `C:/Projects/Delivery-Hub/force-app/main/default/lwc/deliveryProFormaTimeline/deliveryProFormaTimeline.js`
+Source path (local): `Delivery-Hub/force-app/main/default/lwc/deliveryProFormaTimeline/deliveryProFormaTimeline.js`
 
 ---
 
@@ -47,7 +47,7 @@ Source path (local): `C:/Projects/Delivery-Hub/force-app/main/default/lwc/delive
 
 ```
 commit 0ae1a72b03592454427eef4c210aa0a15fbdc16a
-Author: glen-bradford-nimba
+Author: <maintainer>
 Date:   Tue Apr 14 12:59:56 2026 -0400
 
     feat(gantt): Phase 4 — Salesforce consumes v10 template framework
@@ -99,26 +99,26 @@ Header confirms the file is the extracted Tailwind + `.ng-*` override bundle:
 
 ## 8. Scratch org URL (for manual browser test)
 
-Glen: use `sf org open --target-org "Delivery Hub__dev"` from your shell to open a browser-authenticated session (the one-time frontdoor URL is ephemeral and sensitive — not pasted here). Navigate to the **Pro Forma Timeline** tab to view the rendered gantt.
+Maintainer: use `sf org open --target-org "Delivery Hub__dev"` from your shell to open a browser-authenticated session (the one-time frontdoor URL is ephemeral and sensitive — not pasted here). Navigate to the **Pro Forma Timeline** tab to view the rendered gantt.
 
 Org: `Delivery Hub__dev`
-User: `test-bcqaurrchjr9@example.com`
-OrgId: `00DO300000PxVm9MAF`
-Host: `saas-enterprise-2912-dev-ed.scratch.my.salesforce.com`
+User: `test-user@example.com`
+OrgId: `<scratch org id>`
+Host: `<scratch-org>.scratch.my.salesforce.com`
 
 ---
 
 ## 9. Expected visual outcome
 
-Salesforce Pro Forma Timeline should render **identical chrome** to `cloudnimbusllc.com/mf/delivery-timeline-v10`:
+Salesforce Pro Forma Timeline should render **identical chrome** to `cloudnimbusllc.com/delivery-timeline-v10`:
 - Same IIFE (`@nimbus-gantt/app` compiled bundle) drives rendering on both surfaces
 - Same CSS (`cloudnimbustemplatecss` = extracted Next.js Tailwind output + `.ng-*` overrides)
 - Same template selection (`cloudnimbus`)
 - Same `NormalizedTask` shape fed in (Apex DTO → vanilla-JS normalizer in SF adapter; React `ProFormaAdapter.tsx` on /v10)
 
-The only expected difference is data content: SF shows WorkItem__c records from the scratch org; /v10 shows proForma.ts seed. With 47 MF items seeded in both, they should look nearly indistinguishable.
+The only expected difference is data content: SF shows WorkItem__c records from the scratch org; /v10 shows proForma.ts seed. With 47 items seeded in both, they should look nearly indistinguishable.
 
-If Glen sees divergence in spacing, colors, pill shapes, or row heights — that's a Phase 4b fixer loop, not a Phase 5 blocker (regression harness will catch it).
+If the maintainer sees divergence in spacing, colors, pill shapes, or row heights — that's a Phase 4b fixer loop, not a Phase 5 blocker (regression harness will catch it).
 
 ---
 
@@ -136,7 +136,7 @@ Phase 5 scope (per V10_PLAN.md):
 
 ## Appendix: Artifact source paths
 
-- `C:/Projects/Delivery-Hub/force-app/main/default/staticresources/nimbusganttapp.resource` (205KB)
-- `C:/Projects/Delivery-Hub/force-app/main/default/staticresources/cloudnimbustemplatecss.resource` (48KB)
-- `C:/Projects/Delivery-Hub/force-app/main/default/staticresources/deliverytimeline.resource` (2KB)
-- `C:/Projects/Delivery-Hub/force-app/main/default/lwc/deliveryProFormaTimeline/deliveryProFormaTimeline.js`
+- `Delivery-Hub/force-app/main/default/staticresources/nimbusganttapp.resource` (205KB)
+- `Delivery-Hub/force-app/main/default/staticresources/cloudnimbustemplatecss.resource` (48KB)
+- `Delivery-Hub/force-app/main/default/staticresources/deliverytimeline.resource` (2KB)
+- `Delivery-Hub/force-app/main/default/lwc/deliveryProFormaTimeline/deliveryProFormaTimeline.js`

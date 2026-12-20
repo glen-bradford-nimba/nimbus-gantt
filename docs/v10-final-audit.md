@@ -10,7 +10,7 @@
 The core work is real and cohesive — framework code exists, builds clean, templates register, Salesforce org has the right resources. But **two material overclaims in memory / status docs** misrepresent the shipping surface, and **all the Phase 2/5/6 work is untracked in git**. Neither is fatal. Both need owner decisions before the next session can confidently call this "done."
 
 Specifically:
-1. **cloudnimbusllc.com `/mf/delivery-timeline-v10` is a placeholder stub, not a template-driven implementation.** MEMORY.md and session-april14-v10-shipped.md claim v10 is "live" and "shipped end-to-end." The deployed route is a 22-line "coming soon" page.
+1. **cloudnimbusllc.com `/delivery-timeline-v10` is a placeholder stub, not a template-driven implementation.** MEMORY.md and session-april14-v10-shipped.md claim v10 is "live" and "shipped end-to-end." The deployed route is a 22-line "coming soon" page.
 2. **The entire nimbus-gantt v10 framework (Phase 2 + Phase 5 + Phase 6 + all docs)** is on disk but not committed. Last commit on `master` is pre-v10.
 
 ---
@@ -62,7 +62,7 @@ export default function DeliveryTimelineV10() {
     <div ...>
       <p>v10 — @nimbus-gantt/app template — in progress</p>
       <p>Package not yet published. Use v9 in the meantime.</p>
-      <Link href="/mf/delivery-timeline-v9">→ Go to v9</Link>
+      <Link href="/delivery-timeline-v9">→ Go to v9</Link>
     </div>
   );
 }
@@ -131,7 +131,7 @@ Total 1,362 lines. Slightly shorter than Phase 6 status's claimed byte counts bu
 
 ### 9. Memory files — PASS (content) / FAIL (accuracy)
 - `session-april14-v10-shipped.md` present at expected path.
-- `MEMORY.md` references it at line 4: *"v10 Template-as-Framework shipped end-to-end... v10 live at `/mf/delivery-timeline-v10`..."*
+- `MEMORY.md` references it at line 4: *"v10 Template-as-Framework shipped end-to-end... v10 live at `/delivery-timeline-v10`..."*
 
 **Overclaim**: both files say v10 is "live" on cloudnimbusllc.com. It is not. What's live is a stub that links to v9. The session memo at line 69 does acknowledge *"nimbus-gantt — Phase 2 + Phase 5 work uncommitted (docs/, packages/app/, tools/). User will need to commit."* so the author was aware of the git gap, but did not carry that caveat into the top-of-file summary or MEMORY.md.
 
@@ -204,21 +204,21 @@ Internally within the docs tree everything is consistent (AuditStrip rename appl
 - **Branch (Delivery-Hub):** `feat/priority-grouping-v5-port`, 15 commits ahead of origin. Latest: `0ae1a72b`.
 - **Branch (nimbus-gantt):** `master`, last commit `47610c0`. All v10 work is uncommitted in working tree — see `git status` for the full list.
 - **Branch (cloudnimbusllc.com):** `master`, last commit `eaac47a`. v10 stub at `f13128c`. Uncommitted: `next.config.ts` + `package.json` with `@nimbus-gantt/app` wiring.
-- **Scratch org:** `Delivery Hub__dev` (test-bcqaurrchjr9@example.com, `00DO300000PxVm9MAF`). Has all v10 artefacts. Legacy `nimbusgantt` + Phase 0 `testcssresource` also still present.
+- **Scratch org:** `Delivery Hub__dev` (test-user@example.com, `<scratch org id>`). Has all v10 artefacts. Legacy `nimbusgantt` + Phase 0 `testcssresource` also still present.
 - **Key code entry points:**
-  - `C:/Projects/nimbus-gantt/packages/app/src/iife-entry.ts` — `window.NimbusGanttApp` shape
-  - `C:/Projects/nimbus-gantt/packages/app/src/IIFEApp.ts` — vanilla mount pipeline
-  - `C:/Projects/nimbus-gantt/packages/app/src/NimbusGanttAppReact.tsx` — React entry (uncommitted, not inspected in this audit)
-  - `C:/Projects/nimbus-gantt/packages/app/src/templates/registry.ts` — template registry
-  - `C:/Projects/Delivery-Hub/force-app/main/default/lwc/deliveryProFormaTimeline/deliveryProFormaTimeline.js` — LWC consumer
-  - `C:/Projects/Delivery-Hub/force-app/main/default/staticresources/deliverytimeline.resource` — thin adapter ship
-  - `C:/Projects/cloudnimbusllc.com/src/app/mf/delivery-timeline-v10/DeliveryTimelineV10.tsx` — stub to replace
+  - `packages/app/src/iife-entry.ts` — `window.NimbusGanttApp` shape
+  - `packages/app/src/IIFEApp.ts` — vanilla mount pipeline
+  - `packages/app/src/NimbusGanttAppReact.tsx` — React entry (uncommitted, not inspected in this audit)
+  - `packages/app/src/templates/registry.ts` — template registry
+  - `Delivery-Hub/force-app/main/default/lwc/deliveryProFormaTimeline/deliveryProFormaTimeline.js` — LWC consumer
+  - `Delivery-Hub/force-app/main/default/staticresources/deliverytimeline.resource` — thin adapter ship
+  - `cloudnimbusllc.com/src/app/delivery-timeline-v10/DeliveryTimelineV10.tsx` — stub to replace
 - **Build commands:**
-  - Framework: `cd C:/Projects/nimbus-gantt/packages/app && npm run build`
-  - Visual regression: `cd C:/Projects/nimbus-gantt/tools/visual-regression && npm run all`
-  - cloudnimbusllc.com: `cd C:/Projects/cloudnimbusllc.com && npm run dev` (port 3000 or 3001)
-- **Salesforce deploy:** `cd C:/Projects/Delivery-Hub && cci task run deploy --org dev` (handles namespace tokens).
+  - Framework: `cd packages/app && npm run build`
+  - Visual regression: `cd tools/visual-regression && npm run all`
+  - cloudnimbusllc.com: `cd cloudnimbusllc.com && npm run dev` (port 3000 or 3001)
+- **Salesforce deploy:** `cd Delivery-Hub && cci task run deploy --org dev` (handles namespace tokens).
 - **URLs:**
-  - cloudnimbusllc.com v10 (stub): `http://localhost:3000/mf/delivery-timeline-v10`
-  - cloudnimbusllc.com v9 (working): `http://localhost:3000/mf/delivery-timeline-v9`
+  - cloudnimbusllc.com v10 (stub): `http://localhost:3000/delivery-timeline-v10`
+  - cloudnimbusllc.com v9 (working): `http://localhost:3000/delivery-timeline-v9`
   - Salesforce: Pro Forma Timeline Lightning tab in `Delivery Hub__dev`

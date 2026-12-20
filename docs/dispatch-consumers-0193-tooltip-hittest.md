@@ -1,11 +1,11 @@
 # Dispatch → DH + CN: 0.193.0 — richer mouseover tooltip + right-click hit-test parity
 
 **Cut:** 0.193.0 (branch `feat/0.193.0-tooltip-hittest`)
-**Origin:** Glen's billing/navigation call (2026-06-04) — two NG-side asks
+**Origin:** the maintainer's billing/navigation call (2026-06-04) — two NG-side asks
 pulled out of the DH thread and shipped at the substrate so DH **and** CN
-(and MF-prod timeline) all inherit them on a bundle re-copy.
+(and the client production timeline) all inherit them on a bundle re-copy.
 
-> Glen, verbatim: *"on the delivery timeline mouse overs don't make it easy
+> The maintainer, verbatim: *"on the delivery timeline mouse overs don't make it easy
 > for me to see what the work item I need… the task ID in there, so I can
 > reference it… sizing should be on mouse over, or the estimate and actuals
 > so far… there's a lot more we can do on this mouse over thing to make that
@@ -68,11 +68,11 @@ right-click reliability improves automatically.
 
 ---
 
-## MF-prod timeline angle (Glen, same session)
-Glen wants MF-prod work items *"organized in the timeline based on how we
+## Client production timeline angle (same session)
+The maintainer wants client production work items *"organized in the timeline based on how we
 want them to get started, with sizing easy to see (sizing on mouseover, or
 the estimate and actuals so far)."* That's precisely what (1) delivers — once
-the MF dataset maps estimate/logged into the tooltip fields above, the
+the client dataset maps estimate/logged into the tooltip fields above, the
 sizing-on-mouseover requirement is met with zero new UI. Ordering by
 intended start is host-side (sortOrder / scheduled dates) and already
 supported.
@@ -122,5 +122,5 @@ Merged to `master` at `ca7af90` (PR #23). Build with `cd packages/core && npx vi
       `GanttTask` so the sizing/actuals tooltip block renders.
 - [ ] Confirm right-click on short bars / milestones now opens the bar menu
       (was falling through to "Create work item").
-- [ ] MF-prod dataset: ensure work items carry estimate + logged for the
+- [ ] Client production dataset: ensure work items carry estimate + logged for the
       sizing-on-mouseover requirement.

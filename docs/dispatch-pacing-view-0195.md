@@ -1,7 +1,7 @@
-# Dispatch → DH (+ MF, CN): 0.195.0 — Pacing/Forecast subtab + the DH→NG contract
+# Dispatch → DH (+ client, CN): 0.195.0 — Pacing/Forecast subtab + the DH→NG contract
 
 **Cut:** 0.195.0 (branch `feat/0.195.0-pacing-view`)
-**Decided 2026-06-05 across NG / DH / MF:** **DH is the forecast brain, NG is
+**Decided 2026-06-05 across NG / DH / the client team:** **DH is the forecast brain, NG is
 the forecast screen.** The accurate engine (dated actuals, $ at rate, client
 scoping, approval-governance, estimate-vs-actual grading) lives in DH because
 the data lives in Salesforce. NG renders.
@@ -24,7 +24,7 @@ the **same task state the Gantt draws**, editing the board updates it live.
     "Open report ↗" → `onOpenReport` (host owns navigation — no URLs in NG).
   - **Summary cards** — Logged / Estimated / Remaining / Projected final /
     Pacing % / Active items / **Unscheduled** (estimate-but-no-dates, the
-    board-sizing signal MF is fixing).
+    board-sizing signal the client team is fixing).
 - **Standalone fallback:** with no host data, NG draws a **forecast-only
   preview** by spreading each task's *remaining* hours (`estimate − logged`)
   across its scheduled span. This is preview math, not the authoritative
@@ -80,12 +80,12 @@ Passed via `mountConfig.config.pacing = { defaults, controls }` (and
 `config.rate`). NG reads them in the `pacing` view-mode branch.
 - `defaults` — initial state on load: `bucket`, `range`, `customStart/End`,
   `measure`, `mode`, `series:{actual,forecast,target}`. DH seeds the view so
-  the client lands on the right cut (e.g. MF → `{ range:'rest', measure:'hours' }`).
-- `controls` — which pills show: `dollars:false` hides the `$` measure (MF),
+  the client lands on the right cut (e.g. a client → `{ range:'rest', measure:'hours' }`).
+- `controls` — which pills show: `dollars:false` hides the `$` measure (for a client that should not see dollars),
   `mode:false` / `series:false` hide those groups, `ranges:[…]` / `buckets:[…]`
   restrict (or `false` to hide the group). Omitted → everything that has data
   shows.
-Example MF config: `config:{ pacing:{ controls:{ dollars:false }, defaults:{ range:'rest' } } }`.
+Example client config: `config:{ pacing:{ controls:{ dollars:false }, defaults:{ range:'rest' } } }`.
 
 **Interaction hooks (DH wires these — host owns nav + tooltips):**
 - `onOpenItem(taskId)` — drill-down row click → navigate to the work item.

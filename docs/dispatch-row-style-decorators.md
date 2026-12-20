@@ -1,14 +1,14 @@
 # Dispatch: Per-row style decorators (border / fill / more)
 
-**Requester:** Glen via Cloud Nimbus session
+**Requester:** the maintainer, via a Cloud Nimbus session
 **Date:** 2026-04-28
-**Blocks:** Any consumer (DH, MF, or other) that wants to visually distinguish a subset of rows without changing the data model
+**Blocks:** Any consumer (DH or any other host) that wants to visually distinguish a subset of rows without changing the data model
 
 ## Problem
 
 Today every Gantt row gets the same bar treatment. The consumer (DH today, others later) has no way to say "render *these* rows with a different visual cue" — e.g. mark recently-completed items, flag items at risk, indicate items in a different ownership state, etc.
 
-The natural question that surfaced this: Glen wants a "Recently Done (last 7 days)" group on his Delivery Timeline with dashed-outline + lighter-fill bars so stakeholders can see what just shipped without the bars looking exactly like in-flight work. But that specific use case is one of many — the underlying ask is for **composable per-row visual decorators**.
+The natural question that surfaced this: the maintainer wants a "Recently Done (last 7 days)" group on the Delivery Timeline with dashed-outline + lighter-fill bars so stakeholders can see what just shipped without the bars looking exactly like in-flight work. But that specific use case is one of many — the underlying ask is for **composable per-row visual decorators**.
 
 Today the only signal a host can pass is `priorityGroup` (which buckets the row into a group). That's grouping, not styling. A row in any group should be able to opt into a styling overlay independently.
 
@@ -79,7 +79,7 @@ A complementary feature: if a host wants to put a *visual frame around an entire
 - Renderer bails on the entire `style` block when `task.status === "group-header"` so it doesn't collide with the legacy `groupBg / groupColor / hours / hoursLabel / title` fields PriorityGroupingPlugin already uses on header rows. (Folding those legacy fields under a sibling `group?: {...}` block is a worthwhile follow-up but explicitly out of scope here.)
 - Backwards-compatible: every existing host that doesn't set `style` renders identically to today.
 - Demo-package example panel with 3-4 example rows demonstrating each decorator alone and combined (this repo has Vitest + the demo package, no Storybook).
-- Type exports updated — `GanttRowDecorators` exported from the package barrel — so external consumers (DH salesforce-adapter, MF v4, CN portal) can import the type and sanitize at the boundary the same way `dependency.type` is normalized today.
+- Type exports updated — `GanttRowDecorators` exported from the package barrel — so external consumers (DH salesforce-adapter, client apps, CN portal) can import the type and sanitize at the boundary the same way `dependency.type` is normalized today.
 - Canvas renderer (not SVG) — nimbus-gantt is canvas-first per `CanvasRenderer.ts`. Badge pill renders as canvas primitives with drop-shadow.
 
 ## Scope notes / non-goals

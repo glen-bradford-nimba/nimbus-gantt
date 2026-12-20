@@ -23,7 +23,7 @@ callbacks (`onCreateTask`, `onTaskAction`, `onDateAction`,
   - sha256: `207bdc4e48177b5273d6075594429fd3c1326efdac6097beabb6d75a2b62d80c`
 
 CN: `BUNDLE_VERSION` bump to `c41af52` in
-`src/app/mf/delivery-timeline-v12/DeliveryTimelineV12.tsx:339`.
+`src/app/delivery-timeline-v12/DeliveryTimelineV12.tsx:339`.
 
 DH: re-copy both `.resource` files and redeploy.
 
@@ -86,7 +86,7 @@ click on empty canvas now opens a "Create work item starting <date>"
 prompt that prefills startDate, endDate (default +5d), parentId
 (inferred from the row above), and bucket (inferred from the bucket
 ancestor) — exactly the "click an empty spot to create a task there"
-flow Glen asked for.**
+flow the maintainer asked for.**
 
 ## Wire the agent-augmented items (✦ Ask Claude…)
 
@@ -179,7 +179,7 @@ submenus. Submenus open on hover.
 
 ## What I recommend you USE this for
 
-**Glen's framing: "autotelic genius options that people would want to
+**The maintainer's framing: "autotelic genius options that people would want to
 see wherever they are right clicking."** The menu is the natural place to
 expose actions that are normally buried in panels / modals / kebab menus.
 Things to consider:
@@ -191,7 +191,7 @@ Things to consider:
    "+ New Item" button flow with a click-where-you-want-it gesture.
 2. **`bar` → "Open record"** — opens the SF record page in a new tab
    (uses `[NavigationMixin].Navigate({type: 'standard__recordPage'})`).
-   This was the "open record" / "chat about this record" feature Glen
+   This was the "open record" / "chat about this record" feature the maintainer
    raised yesterday.
 3. **`bar` → "Chat about this"** — opens the existing chat LWC scoped
    to the WorkItem__c id. Reuses the channel from `deliveryWorkItemChat`.

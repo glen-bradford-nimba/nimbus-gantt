@@ -112,7 +112,7 @@ All four surface methods exist on `window.NimbusGanttApp` after IIFE evaluation.
 
    **Impact:** The cloudnimbusllc.com v10 route (Phase 3) should render pixel-compatible with v9 for the 80% case (gantt view, filter chips, priority sidebar, audit strip). The 20% gap (admin panel, advisor panel, resource panel, fullscreen toggle, unpin chrome, inline edit in detail panel) is intentionally deferred — these are toolbar affordances that don't ship in Salesforce anyway.
 
-2. **React CSS import not added to `cloudnimbus/index.ts`.** Per design §9.3, `importedByBundler: true` is a marker, not a mechanism. Consumers that use the React driver must add `import '@nimbus-gantt/app/src/templates/cloudnimbus/styles.css'` in their own app entry. The minimal stylesheet is similarly marker-only. Adding `import './styles.css'` to cloudnimbus/index.ts would have broken the IIFE build (Vite would try to emit CSS out of the IIFE entry), so I kept the import out of the shared module. Document this in Phase 3 when wiring /mf/delivery-timeline-v10.
+2. **React CSS import not added to `cloudnimbus/index.ts`.** Per design §9.3, `importedByBundler: true` is a marker, not a mechanism. Consumers that use the React driver must add `import '@nimbus-gantt/app/src/templates/cloudnimbus/styles.css'` in their own app entry. The minimal stylesheet is similarly marker-only. Adding `import './styles.css'` to cloudnimbus/index.ts would have broken the IIFE build (Vite would try to emit CSS out of the IIFE entry), so I kept the import out of the shared module. Document this in Phase 3 when wiring /delivery-timeline-v10.
 
 3. **Stylesheet URL defaults to undefined for cloudnimbus.** In IIFE mode, consumers must pass a URL via `overrides.stylesheet.url = CLOUDNIMBUS_CSS` (a `@salesforce/resourceUrl` import) for Strategy C loading to kick in. The LWC wrapper (Phase 4) will do this. If undefined, `ensureTemplateCss()` is a no-op and the raw IIFE still renders — Tailwind classes just won't resolve. Acceptable fallback.
 
@@ -124,7 +124,7 @@ All four surface methods exist on `window.NimbusGanttApp` after IIFE evaluation.
 
 ## 6. Next action for Phase 3
 
-Ship the `/mf/delivery-timeline-v10` route on cloudnimbusllc.com using:
+Ship the `/delivery-timeline-v10` route on cloudnimbusllc.com using:
 
 ```tsx
 import { NimbusGanttApp } from '@nimbus-gantt/app';

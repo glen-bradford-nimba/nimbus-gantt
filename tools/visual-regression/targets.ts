@@ -44,12 +44,14 @@ export interface Target {
 const BASE = process.env.BASE_URL ?? 'http://localhost:3000';
 const SF_SESSION_URL = process.env.SF_SESSION_URL ?? '';
 const SF_PRO_FORMA_URL = process.env.SF_PRO_FORMA_URL ?? '';
+// Host-app route prefix for the timeline pages (e.g. '/some-section'); empty by default.
+const ROUTE_PREFIX = process.env.ROUTE_PREFIX ?? '';
 
 export const targets: Target[] = [
   {
     id: 'v9',
-    label: 'cloudnimbusllc.com /mf/delivery-timeline-v9 (reference)',
-    url: `${BASE}/mf/delivery-timeline-v9`,
+    label: 'cloudnimbusllc.com /delivery-timeline-v9 (reference)',
+    url: `${BASE}${ROUTE_PREFIX}/delivery-timeline-v9`,
     // v9 is DeliveryTimelineV5 — the "nga-root" / data-slot attributes only exist
     // on the v10 template framework, so we fall back to the outermost class wrapper.
     readySelector: '[data-drv], [data-slot="TitleBar"], .nga-root',
@@ -58,8 +60,8 @@ export const targets: Target[] = [
   },
   {
     id: 'v10',
-    label: 'cloudnimbusllc.com /mf/delivery-timeline-v10 (template framework)',
-    url: `${BASE}/mf/delivery-timeline-v10`,
+    label: 'cloudnimbusllc.com /delivery-timeline-v10 (template framework)',
+    url: `${BASE}${ROUTE_PREFIX}/delivery-timeline-v10`,
     readySelector: '[data-slot="TitleBar"]',
     settleMs: 1500,
     enabled: true,

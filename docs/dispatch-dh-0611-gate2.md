@@ -40,8 +40,8 @@ onItemClick: (taskId) => {
 ```
 
 Note: `taskId` is whatever id DH fed NG. If the board feeds WorkItem record ids
-(it does on MF-Prod), the snippet above is complete. Open in a new tab instead
-via `[NavigationMixin.GenerateUrl]` + `window.open` if Jose prefers not to leave
+(it does on the client production org), the snippet above is complete. Open in a new tab instead
+via `[NavigationMixin.GenerateUrl]` + `window.open` if the client PM prefers not to leave
 the board.
 
 ## FYI — item 8 substrate is ready
@@ -55,7 +55,7 @@ wk-6/15 item. Per-record commit results (staging-cart P3) still needs the bulk
 
 ## Cowork verification list (relay)
 
-1. Retype "CF 2.0" in the board search on MF-Prod → all six chars hold, list filters.
+1. Retype "AB 2.0" in the board search on the client production org → all six chars hold, list filters.
 2. Pacing: Bucket=Month, Range=All → axis bounds to the data (± one pad bucket), not 2024→2029.
 3. Click a pacing drill-down row, a Gantt bar, and a list-row title → WorkItem opens (needs Ask 2 wired).
 4. Auto-Schedule modal: flip Pace Off→1×→2× → proposed dates spread/compress; Apply in gather mode stages them into the audit cart.

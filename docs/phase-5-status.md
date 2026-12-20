@@ -8,7 +8,7 @@
 
 ## 1. Files created
 
-10 files, all under `C:/Projects/nimbus-gantt/tools/visual-regression/`:
+10 files, all under `tools/visual-regression/`:
 
 | Path | Purpose |
 |---|---|
@@ -47,9 +47,9 @@ Dev server at `http://localhost:3000` was already running, so smoke test ran the
 ### Capture
 
 ```
-[capture] → v9 (cloudnimbusllc.com /mf/delivery-timeline-v9 (reference))
+[capture] → v9 (cloudnimbusllc.com /delivery-timeline-v9 (reference))
 [capture] ← v9: nav=ok, sections=4/11 captured, 7 missing
-[capture] → v10 (cloudnimbusllc.com /mf/delivery-timeline-v10 (template framework))
+[capture] → v10 (cloudnimbusllc.com /delivery-timeline-v10 (template framework))
 [capture] ← v10: nav=ok, sections=7/11 captured, 4 missing
 ```
 
@@ -91,7 +91,7 @@ HTML report rendered to `tools/visual-regression/reports/visual-regression-repor
 
 ## 5. How to run
 
-From `C:/Projects/nimbus-gantt/tools/visual-regression/`:
+From `tools/visual-regression/`:
 
 ```bash
 # First-time setup (already done as part of Phase 5):
@@ -129,8 +129,8 @@ Per V10_PLAN.md §Phase 6, documentation for:
 The visual-regression harness now provides the feedback loop that makes template authoring safe — any new template can run against a reference snapshot set to verify it doesn't regress the `cloudnimbus` default.
 
 Suggested Phase 6 deliverable paths:
-- `C:/Projects/nimbus-gantt/docs/template-authoring-guide.md` — tutorial
-- `C:/Projects/nimbus-gantt/docs/overrides-reference.md` — API reference
+- `docs/template-authoring-guide.md` — tutorial
+- `docs/overrides-reference.md` — API reference
 - Update `packages/app/README.md` to link both and show 3-line usage examples
 
 **Gating signal for Phase 6 → done:** someone who has never seen the codebase can read the docs and produce a working custom template that passes visual regression.
@@ -146,19 +146,19 @@ The smoke-test "fail" verdict on v9-vs-v10 is the harness working as designed: i
 ## Appendix: artifact paths
 
 Harness sources (commit these):
-- `C:/Projects/nimbus-gantt/tools/visual-regression/package.json`
-- `C:/Projects/nimbus-gantt/tools/visual-regression/tsconfig.json`
-- `C:/Projects/nimbus-gantt/tools/visual-regression/.gitignore`
-- `C:/Projects/nimbus-gantt/tools/visual-regression/playwright.config.ts`
-- `C:/Projects/nimbus-gantt/tools/visual-regression/targets.ts`
-- `C:/Projects/nimbus-gantt/tools/visual-regression/sections.ts`
-- `C:/Projects/nimbus-gantt/tools/visual-regression/capture.ts`
-- `C:/Projects/nimbus-gantt/tools/visual-regression/compare.ts`
-- `C:/Projects/nimbus-gantt/tools/visual-regression/report.ts`
-- `C:/Projects/nimbus-gantt/tools/visual-regression/run.ts`
-- `C:/Projects/nimbus-gantt/tools/visual-regression/README.md`
+- `tools/visual-regression/package.json`
+- `tools/visual-regression/tsconfig.json`
+- `tools/visual-regression/.gitignore`
+- `tools/visual-regression/playwright.config.ts`
+- `tools/visual-regression/targets.ts`
+- `tools/visual-regression/sections.ts`
+- `tools/visual-regression/capture.ts`
+- `tools/visual-regression/compare.ts`
+- `tools/visual-regression/report.ts`
+- `tools/visual-regression/run.ts`
+- `tools/visual-regression/README.md`
 
 Run outputs (gitignored, regenerate via `npm run all`):
-- `C:/Projects/nimbus-gantt/tools/visual-regression/screenshots/`
-- `C:/Projects/nimbus-gantt/tools/visual-regression/diffs/`
-- `C:/Projects/nimbus-gantt/tools/visual-regression/reports/visual-regression-report.html`
+- `tools/visual-regression/screenshots/`
+- `tools/visual-regression/diffs/`
+- `tools/visual-regression/reports/visual-regression-report.html`

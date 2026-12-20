@@ -3,7 +3,7 @@
 **Status (2026-06-11):** v1 SHIPPED as NG 0.204.0 (PR #51) — P0–P4 all landed
 in one cut (shared ceiling math, capacity ledger + date-shift forward pass,
 preview/commit via the gather cart, Pace dial in the Auto-Schedule modal
-sharing the pacing `levelPace` pref). Verified live on MF-Prod (DH 0.273) by
+sharing the pacing `levelPace` pref). Verified live on the client production org (DH 0.273) by
 Cowork 6/11 PM. Remaining = §6 deferred items (per-assignee pools,
 duration-stretch, calendar-aware ceilings, backward leveling).
 **Owner:** NG · **Drafted:** 2026-06-10
@@ -24,7 +24,7 @@ than dispatching `TASK_MOVE`. Read the two together.
 
 ## 1. The two gaps (why this exists)
 
-Live on MF-Prod (0.271 / app capacity-leveling), the forecast view and the Gantt
+Live on the client production org (0.271 / app capacity-leveling), the forecast view and the Gantt
 disagree:
 
 - **GAP 1 — Gantt bars cluster at the start.** Many work items share a start date
@@ -146,10 +146,10 @@ dates** instead of re-leveling independently:
 Net: the Pace dial drives `previewSchedule(capacity)` → proposed Gantt dates **and**
 the forecast overlay off the same `capacityPerBucket`. They move together.
 
-### 3.4 Preview-before-commit (Glen's explicit ask)
+### 3.4 Preview-before-commit (the maintainer's explicit ask)
 > *"I'm not sure if applying them does the DML now or just shows it on the page.
 > I want to separate the two — look at pro-formas on the page and see what things
-> look like before committing them."* — MF/ATLARGE, 2026-06-10
+> look like before committing them."* — client stakeholder, 2026-06-10
 
 The seam already exists (`previewSchedule` vs `scheduleAll`). Harden it into a
 first-class two-step:
@@ -233,7 +233,7 @@ its own if the demo needs it before the full arc lands.
 
 ---
 
-## 7. Open questions for Glen
+## 7. Open questions for the maintainer
 1. **Demand basis** — level on `estimatedHours` remaining (recommended) or full
    `estimatedHours`? Remaining matches the forecast's "work left to do."
 2. **Priority rule** — tie-break the ready-set by `priorityGroup`/tier (matches

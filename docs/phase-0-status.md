@@ -1,7 +1,7 @@
 # Phase 0 Status — CSS Static-Resource Loading Probe
 
 **Date:** 2026-04-13
-**Target org:** `Delivery Hub__dev` (scratch, namespace `delivery`, `instanceUrl=https://saas-enterprise-2912-dev-ed.scratch.my.salesforce.com`)
+**Target org:** `Delivery Hub__dev` (scratch, namespace `delivery`, `instanceUrl=https://<scratch-org>.scratch.my.salesforce.com`)
 **Question:** Can we ship `cloudnimbus.template.css` as a standalone Salesforce static resource and have `<link>` / `@import` / `loadStyle` apply its rules to the DOM the IIFE bundle mounts inside `deliveryProFormaTimeline`?
 
 ---
@@ -22,8 +22,8 @@ Recommend Phase 1 ship cloudnimbus template CSS as a static resource and have th
 
 Files created:
 
-- `C:/Projects/Delivery-Hub/force-app/main/default/staticresources/testcssresource.resource`
-- `C:/Projects/Delivery-Hub/force-app/main/default/staticresources/testcssresource.resource-meta.xml` (`contentType=text/css`, `cacheControl=Public`)
+- `Delivery-Hub/force-app/main/default/staticresources/testcssresource.resource`
+- `Delivery-Hub/force-app/main/default/staticresources/testcssresource.resource-meta.xml` (`contentType=text/css`, `cacheControl=Public`)
 
 Deploy command:
 
@@ -120,8 +120,8 @@ Adopt **Strategy C** for Phase 1/2:
 
 Test artifacts to remove once v10 ships:
 
-1. `C:/Projects/Delivery-Hub/force-app/main/default/staticresources/testcssresource.resource`
-2. `C:/Projects/Delivery-Hub/force-app/main/default/staticresources/testcssresource.resource-meta.xml`
+1. `Delivery-Hub/force-app/main/default/staticresources/testcssresource.resource`
+2. `Delivery-Hub/force-app/main/default/staticresources/testcssresource.resource-meta.xml`
 3. Destructive-changes entry (if publishing the package) to drop `StaticResource:testcssresource` from the org on next deploy.
 
 The LWC (`deliveryProFormaTimeline.js`) and IIFE bundle (`deliverytimeline.resource`) were reverted and need no cleanup.
